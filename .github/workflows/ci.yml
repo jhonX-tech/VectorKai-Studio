@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+          targets: wasm32-unknown-unknown
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Tests
+        run: cargo test --workspace
+      - name: WASM build (vectorkai-core)
+        run: cargo build -p vectorkai-core --target wasm32-unknown-unknown --release
+
+  windows:
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Compilar VectorKai y generar el asistente x64
+        shell: pwsh
+        run: |
+          .\Compilar.ps1
+          .\scripts\CrearInstalador.ps1
+      - name: Comprobar el puente local y el script de Illustrator
+        shell: pwsh
+        run: |
+          python -B tests/test_comfy.py
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          node tests/illustrator.cjs

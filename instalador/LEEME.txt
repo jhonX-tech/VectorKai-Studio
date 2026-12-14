@@ -1,0 +1,34 @@
+VectorKai Studio Beta 0.4.2  ·  jhonX-tech
+Windows x64
+
+Abre VectorKai.exe o usa el acceso de Inicio si lo elegiste.
+Prueba Geometría.png en la portada. Con Automático e Illustrator puedes
+editar círculos, triángulos y degradados desde Capas.
+
+Pulsa P para dibujar. Haz clic para una recta o arrastra para una curva.
+Con Intro terminas una línea abierta. Con tres puntos o más, pulsa el
+primero para cerrar y rellenar la figura. Esc cancela el borrador.
+Pulsa N, selecciona la figura y haz doble clic en el borde para añadir un
+nodo. Usa el clic derecho para editar el nodo o el grosor de una línea.
+Ctrl + Z deshace y Ctrl + Y rehace. Para abrir un proyecto con trazos
+sin relleno necesitas VectorKai 0.4.2 o posterior.
+
+Pulsa T en el lienzo o abre Capas → Editor de texto para añadir una línea.
+Elige una capa en el editor para modificarla. Usa Capas → Revisar texto
+para exportar una copia con las líneas compatibles editables en SVG o AI.
+Cambia de idioma desde el globo de Inicio o desde Ajustes → Idioma.
+
+Guarda el proyecto VKP en Documentos y exporta una copia en SVG.
+AI 7 clásico funciona de forma local. Para AI moderno debes elegir tu
+propio vectorcraft-cli.exe. ComfyUI y sus modelos también son opcionales.
+El reconocimiento de texto usa los idiomas OCR disponibles en Windows.
+
+Licencias del código de VectorKai · © 2026 jhonX-tech
+Elige MIT o Apache 2.0. Encontrarás ambos textos en Ayuda → Licencias y
+en los archivos LICENSE-MIT y LICENSE-APACHE de esta carpeta.
+Las dependencias conservan sus licencias. Consulta THIRD-PARTY-NOTICES.txt.
+
+Guarda tus proyectos fuera de la carpeta del programa. Para quitar el
+programa usa Aplicaciones instaladas de Windows o Desinstalar.exe.
+La desinstalación conserva proyectos, archivos modificados y preferencias.
+En la edición portátil basta con retirar la carpeta que descomprimiste.

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 720 272" width="720" height="272">
+  <defs>
+    <linearGradient id="grad-1" gradientUnits="userSpaceOnUse" x1="9.9775" y1="76.1590" x2="250.0225" y2="195.8410">
+      <stop offset="0" stop-color="#ffcd56" stop-opacity="1.0000"/>
+      <stop offset="0.4000" stop-color="#fc4525" stop-opacity="1.0000"/>
+      <stop offset="1" stop-color="#63154a" stop-opacity="1.0000"/>
+    </linearGradient>
+    <radialGradient id="grad-2" cx="0.3000" cy="0.6500" r="50%">
+      <stop offset="0" stop-color="#e63020" stop-opacity="1.0000"/>
+      <stop offset="1" stop-color="#3430c2" stop-opacity="1.0000"/>
+    </radialGradient>
+    <radialGradient id="grad-3" cx="0.3000" cy="0.6500" r="50%">
+      <stop offset="0" stop-color="#ffcd56" stop-opacity="1.0000"/>
+      <stop offset="0.4000" stop-color="#fc4525" stop-opacity="1.0000"/>
+      <stop offset="1" stop-color="#63154a" stop-opacity="1.0000"/>
+    </radialGradient>
+  </defs>
+  <g id="Fondo-001" inkscape:groupmode="layer" inkscape:label="Fondo 001" data-color="#ffffff" data-shapes="1">
+    <rect x="0" y="0" width="720" height="272" id="obj-001" fill="#ffffff"/>
+  </g>
+  <g id="Cuadrado-Degradado-002" inkscape:groupmode="layer" inkscape:label="Cuadrado Degradado 002" data-color="#d74934" data-shapes="1">
+    <rect x="30" y="36" width="200" height="200" id="obj-002" fill="url(#grad-1)"/>
+  </g>
+  <g id="Cuadrado-Degradado-003" inkscape:groupmode="layer" inkscape:label="Cuadrado Degradado 003" data-color="#5f309b" data-shapes="1">
+    <rect x="260" y="36" width="200" height="200" id="obj-003" fill="url(#grad-2)"/>
+  </g>
+  <g id="Cuadrado-Degradado-004" inkscape:groupmode="layer" inkscape:label="Cuadrado Degradado 004" data-color="#9c2d3e" data-shapes="1">
+    <rect x="490" y="36" width="200" height="200" id="obj-004" fill="url(#grad-3)"/>
+  </g>
+</svg>

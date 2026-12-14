@@ -1,0 +1,10 @@
+[package]
+name = "vectorkai-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Núcleo puro de vectorización (sin I/O, compatible con WASM)"
+
+[lib]
+name = "vectorkai_core"
+path = "src/lib.rs"

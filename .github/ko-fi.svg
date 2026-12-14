@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="232" height="40" viewBox="0 0 232 40" role="img" aria-labelledby="title">
+  <title id="title">Ko-fi · Apoyar / Support</title>
+  <rect x=".5" y=".5" width="231" height="39" rx="9" fill="#17181b" stroke="#ff821d"/>
+  <path fill="#ff821d" d="M9 0h84v40H9a9 9 0 0 1-9-9V9a9 9 0 0 1 9-9Z"/>
+  <path d="M27 14h4a5 5 0 0 1 0 10h-4" stroke="#17181b" stroke-width="2.6" fill="none"/>
+  <path fill="#fff" stroke="#17181b" stroke-width="2.1" d="M10 12h19v9a8 8 0 0 1-8 8h-3a8 8 0 0 1-8-8Z"/>
+  <path fill="#e41932" d="M19.5 25c-1.9-1.8-5.4-4.2-5.4-6.7a2.9 2.9 0 0 1 5.4-1.4 2.9 2.9 0 0 1 5.4 1.4c0 2.5-3.5 4.9-5.4 6.7Z"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="bold" text-anchor="middle">
+    <text x="63" y="26" font-size="18" fill="#111214">Ko-fi</text>
+    <text x="162" y="25" font-size="14" fill="white">Apoyar / Support</text>
+  </g>
+</svg>

@@ -1,0 +1,393 @@
+Archivo	File	文件	ファイル
+Ajustes	Settings	设置	設定
+Ayuda	Help	帮助	ヘルプ
+Idioma	Language	语言	言語
+Inicio	Home	主页	ホーム
+Salir	Exit	退出	終了
+Abrir imagen	Open image	打开图片	画像を開く
+Abrir imagen…	Open image…	打开图片…	画像を開く…
+Abrir otra imagen	Open another image	打开另一张图片	別の画像を開く
+Quitar imagen	Close image	关闭图片	画像を閉じる
+Quitar imagen · Ctrl + W	Close image · Ctrl + W	关闭图片 · Ctrl + W	画像を閉じる · Ctrl + W
+Quitar de recientes	Remove from recent images	从最近使用中移除	履歴から削除
+Hay cambios sin guardar. ¿Quitar la imagen y descartar estos cambios? El archivo original se conservará.	There are unsaved edits. Close the image and discard these edits? The original file will be kept.	存在未保存的编辑。要关闭图片并放弃这些更改吗？原文件将保留。	保存していない編集があります。変更を破棄して画像を閉じますか？ 元のファイルは保持されます。
+Volver al editor	Back to editor	返回编辑器	編集に戻る
+Volver a Vectorizar	Back to tracing	返回矢量化	トレースに戻る
+Guardar SVG	Save SVG	保存 SVG	SVG を保存
+Guardar SVG…	Save SVG…	保存 SVG…	SVG を保存…
+Copiar SVG	Copy SVG	复制 SVG	SVG をコピー
+Exportar vista en PNG…	Export PNG…	导出 PNG…	PNG を書き出す…
+Versiones	Versions	版本	履歴
+Versión	Version	版本	バージョン
+Motor local	Local engine	本地引擎	ローカル処理
+Creado por	Created by	开发者	開発者
+Arrastra tu imagen aquí	Drop your image here	将图片拖到这里	画像をここにドロップ
+Convierte tus diseños en vectores editables.	Turn your designs into editable vectors.	将设计转换为可编辑的矢量图。	デザインを編集可能なベクターに変換します。
+Admite PNG, JPG, WebP y BMP.	Supports PNG, JPG, WebP and BMP.	支持 PNG、JPG、WebP 和 BMP。	PNG、JPG、WebP、BMP に対応。
+Imágenes recientes	Recent images	最近的图片	最近使った画像
+Ejemplos para probar	Try an example	示例图片	サンプルを試す
+Diseño.png	Design.png	设计.png	デザイン.png
+Degradados.png	Gradients.png	渐变.png	グラデーション.png
+Símbolo.png	Symbol.png	图标.png	シンボル.png
+VectorKai · Inicio	VectorKai · Home	VectorKai · 主页	VectorKai · ホーム
+Imágenes	Images	图片	画像
+Todos	All files	所有文件	すべてのファイル
+Original	Original	原图	元画像
+Comparar	Compare	对比	比較
+Vector	Vector	矢量图	ベクター
+Vectorizar	Trace	矢量化	トレース
+Capas	Layers	图层	レイヤー
+Añadir versión	Add version	添加版本	履歴に追加
+Procesando…	Processing…	正在处理…	処理中…
+Modo de trazado	Tracing mode	描摹模式	トレースモード
+Automático	Automatic	自动	自動
+Automática	Automatic	自动	自動
+Manual	Manual	手动	手動
+Perfil detectado	Detected profile	检测到的类型	検出した種類
+Logotipo	Logo	标志	ロゴ
+Póster	Poster	海报	ポスター
+Fotografía	Photo	照片	写真
+Píxel art	Pixel art	像素画	ドット絵
+Blanco y negro	Black and white	黑白	白黒
+Contornos	Outlines	轮廓	輪郭
+Bézier	Bézier	贝塞尔	ベジェ
+Píxel	Pixel	像素	ピクセル
+Polígono	Polygon	多边形	多角形
+Formato de salida	Output format	输出格式	出力形式
+SVG clásico	Classic SVG	经典 SVG	標準 SVG
+Color y fondo	Color and background	颜色和背景	色と背景
+Conservar	Keep	保留	保持
+Quitar fondo	Remove background	移除背景	背景を削除
+Ajustes de trazado	Tracing settings	描摹设置	トレース設定
+Ajustar en Manual	Adjust manually	手动调整	手動で調整
+Máximo de colores	Maximum colors	最大颜色数	最大色数
+sin límite	unlimited	无限制	無制限
+Sin límite	Unlimited	无限制	無制限
+Tolerancia de color	Color tolerance	颜色容差	色の許容差
+Umbral de luz	Brightness threshold	亮度阈值	明るさのしきい値
+Umbral	Threshold	阈值	しきい値
+Hasta	Up to	最多	最大
+Paleta	Palette	调色板	パレット
+Mosaico	Mosaic	拼接	モザイク
+Apilado	Stacked	堆叠	重ね合わせ
+Niveles	Levels	级数	レベル
+Color	Color	颜色	色
+Forma	Shape	形状	図形
+Sin capas	No layers	无图层	なし
+Agrupar capas por	Group layers by	图层分组依据	レイヤーの分類
+Filtrar motas	Remove specks	过滤杂点	微小な点を除去
+Simplificar	Simplify	简化	単純化
+Suavizar	Smooth	平滑	平滑化
+Decimales del SVG	SVG decimal places	SVG 小数位数	SVG の小数桁数
+Detalle avanzado	Advanced detail	高级细节	詳細設定
+Restablecer perfil	Reset profile	重置配置	設定をリセット
+Abre una imagen para elegir el perfil.	Open an image to select a profile.	打开图片以选择配置。	画像を開いて種類を選択します。
+El análisis se hace en este equipo.	The analysis runs on this computer.	分析在本机完成。	この端末で解析します。
+Analizando la imagen…	Analyzing image…	正在分析图片…	画像を解析中…
+Actualizando los ajustes…	Updating settings…	正在更新设置…	設定を更新中…
+Restaurando versión…	Restoring version…	正在恢复版本…	履歴を復元中…
+Vectorizando	Tracing	正在矢量化	トレース中
+Trazado clásico	Classic tracing	经典描摹	標準トレース
+Objetos editables	Editable objects	可编辑对象	編集可能なオブジェクト
+SVG listo	SVG ready	SVG 已就绪	SVG 作成完了
+Fondo eliminado	Background removed	已移除背景	背景を削除しました
+Fondo conservado	Background kept	已保留背景	背景を保持しました
+formas	shapes	个形状	個の図形
+degradado	gradient	个渐变	個のグラデーション
+degradados	gradients	个渐变	個のグラデーション
+color	color	色	色
+colores	colors	色	色
+ocultas	hidden	个已隐藏	件非表示
+ejemplo	example	个示例	件の例
+ejemplos	examples	个示例	件の例
+Esta versión ya está en el historial. Cambia un ajuste para crear otra.	This version is in your history. Change a setting to create another.	此版本已在历史记录中。更改设置可创建新版本。	このバージョンは履歴にあります。設定を変更すると新しい版が作成されます。
+Cómo usar VectorKai	Using VectorKai	如何使用 VectorKai	VectorKai の使い方
+Aprendizaje local activo	Local learning enabled	本地学习已开启	ローカル学習が有効
+Pausar aprendizaje local	Pause local learning	暂停本地学习	ローカル学習を一時停止
+Reanudar aprendizaje local	Resume local learning	恢复本地学习	ローカル学習を再開
+Borrar aprendizaje…	Clear learned settings…	清除学习记录…	学習データを削除…
+Borrar aprendizaje	Clear learned settings	清除学习记录	学習データを削除
+¿Borrar todos los ejemplos aprendidos en este equipo? Los archivos de imagen y SVG se conservarán.	Clear all examples learned on this computer? Image and SVG files will be kept.	要清除此电脑上的所有学习示例吗？图片和 SVG 文件将保留。	この端末で学習した例をすべて削除しますか？ 画像と SVG ファイルは保持されます。
+Aprende al guardar en Manual	Learns on save in Manual mode	手动模式下保存时学习	手動モードで保存時に学習
+Aprender estos ajustes	Learn these settings	学习这些设置	この設定を学習
+Aprendizaje en pausa	Learning paused	学习已暂停	学習を一時停止中
+ComfyUI · Sin aprendizaje	ComfyUI · Learning off	ComfyUI · 不学习	ComfyUI · 学習なし
+Tus ajustes · Misma imagen	Your settings · Same image	你的设置 · 相同图片	自分の設定 · 同じ画像
+Tus ajustes · Imagen similar	Your settings · Similar image	你的设置 · 相似图片	自分の設定 · 似た画像
+Aprende al guardar SVG o PNG	Learns when you save SVG or PNG	保存 SVG 或 PNG 时学习	SVG または PNG の保存時に学習
+Perfil de fábrica	Default profile	默认配置	標準設定
+Ajustes aprendidos	Settings learned	已学习设置	設定を学習済み
+Ajustes aprendidos. Se aplicarán en Automático.	Settings learned. They will apply in Automatic mode.	已学习设置，将在自动模式下应用。	設定を学習しました。自動モードで適用されます。
+Archivo guardado.	File saved.	文件已保存。	ファイルを保存しました。
+No se guardó el ejemplo.	The example was not saved.	示例未保存。	例を保存できませんでした。
+Memoria de ejemplos demasiado grande.	The example file is too large.	示例文件过大。	学習ファイルが大きすぎます。
+Otra ventana está guardando ejemplos.	Another window is saving examples.	另一个窗口正在保存示例。	別のウィンドウで例を保存中です。
+Aprendizaje en pausa.	Learning is paused.	学习已暂停。	学習を一時停止中です。
+Ejemplo no válido.	Invalid example.	示例无效。	無効な例です。
+Mostrar todas	Show all	全部显示	すべて表示
+Visibilidad	Visibility	可见性	表示
+{0} de {1} visibles	{0} of {1} visible	显示 {0}/{1} 个	{0}/{1} 件表示
+Solo se exportarán las capas visibles.	Only visible layers will be exported.	仅导出可见图层。	表示中のレイヤーだけを書き出します。
+Pulsa el color para cambiarlo o el nombre de la capa para editar sus nodos.	Click the swatch to change color or the layer name to edit nodes.	点击色块更改颜色，点击图层名称编辑节点。	色をクリックして変更、レイヤー名をクリックしてノードを編集します。
+Capas del vector	Vector layers	矢量图层	ベクターレイヤー
+Sin capas disponibles	No layers available	暂无图层	レイヤーがありません
+SVG sin agrupación	Ungrouped SVG	未分组的 SVG	グループのない SVG
+Todas las capas están ocultas. Muestra una para exportar.	All layers are hidden. Show one to export.	所有图层均已隐藏。请显示至少一个图层再导出。	すべてのレイヤーが非表示です。書き出すには表示してください。
+Se exportarán {0} de {1} capas. El original se conserva.	{0} of {1} layers will be exported. The original is preserved.	将导出 {0}/{1} 个图层。保留原图。	{1} レイヤーのうち {0} 件を書き出します。元画像は保持されます。
+Radial	Radial	径向	円形
+Lineal	Linear	线性	線形
+Detalle	Detail	细节	細部
+Fondo	Background	背景	背景
+Contorno	Outline	轮廓	輪郭
+Círculo	Circle	圆形	円
+Cuadrado	Square	正方形	正方形
+Rectángulo	Rectangle	矩形	長方形
+Hexágono	Hexagon	六边形	六角形
+Sombra	Shadow	阴影	影
+Blanco	White	白色	白
+Negro	Black	黑色	黒
+Gris	Gray	灰色	グレー
+Rojo	Red	红色	赤
+Naranja	Orange	橙色	オレンジ
+Amarillo	Yellow	黄色	黄
+Verde	Green	绿色	緑
+Turquesa	Turquoise	青绿色	ターコイズ
+Azul	Blue	蓝色	青
+Violeta	Purple	紫色	紫
+Rosa	Pink	粉色	ピンク
+Magenta	Magenta	品红	マゼンタ
+Cian	Cyan	青色	シアン
+Marrón	Brown	棕色	茶
+Paleta · Copiar un color	Palette · Copy a color	调色板 · 复制颜色	パレット · 色をコピー
+Color hexadecimal	Hex color	十六进制颜色	カラーコード
+Aplicar	Apply	应用	適用
+Cancelar	Cancel	取消	キャンセル
+Color de capa	Layer color	图层颜色	レイヤーの色
+Relleno de capa	Layer fill	图层填充	レイヤーの塗り
+Degradado radial	Radial gradient	径向渐变	円形グラデーション
+Degradado lineal	Linear gradient	线性渐变	線形グラデーション
+Parada	Stop	色标	分岐点
+Más colores…	More colors…	更多颜色…	その他の色…
+Colores rápidos	Quick colors	快捷颜色	クイックカラー
+Escribe seis cifras hexadecimales, por ejemplo #FD771B.	Enter six hex digits, such as #FD771B.	输入六位十六进制颜色值，例如 #FD771B。	例のように 6 桁の 16 進数を入力します。#FD771B
+Pulsa Aplicar para actualizar la capa.	Click Apply to update the layer.	点击应用以更新图层。	適用を押してレイヤーを更新します。
+Se conserva la opacidad de esta parada.	This stop keeps its opacity.	保留此色标的不透明度。	この分岐点の不透明度は維持されます。
+Lienzo de comparación	Comparison canvas	对比画布	比較キャンバス
+Desplazar	Pan	平移	手のひら
+Lupa · Alt para reducir	Zoom · Alt to zoom out	缩放 · 按 Alt 缩小	ズーム · Alt で縮小
+Encajar	Fit to view	适合窗口	全体を表示
+Reducir	Zoom out	缩小	縮小
+Ampliar	Zoom in	放大	拡大
+Alternar contornos del vector	Toggle vector outlines	切换矢量轮廓	ベクターの輪郭を切り替え
+Alternar fondo blanco y transparencia	Toggle white or transparent background	切换白色和透明背景	白背景と透明背景を切り替え
+Editar nodos · N	Edit nodes · N	编辑节点 · N	ノードを編集 · N
+Deshacer · Ctrl + Z	Undo · Ctrl + Z	撤销 · Ctrl + Z	元に戻す · Ctrl + Z
+Rehacer · Ctrl + Y	Redo · Ctrl + Y	重做 · Ctrl + Y	やり直す · Ctrl + Y
+Sin vista previa	No preview	暂无预览	プレビューなし
+Deshecho	Undone	已撤销	元に戻しました
+Rehecho	Redone	已重做	やり直しました
+Cambios en esta versión	Changes in this version	此版本的更改	このバージョンの変更
+Trazado original	Original trace	原始描摹	元のトレース
+Nodos	Nodes	节点	ノード
+puntos	points	个点	点
+Arrastra un cuadrado o selecciona uno para ver sus tiradores.	Drag a square or select it to see its handles.	拖动方形节点，或选中它查看手柄。	四角をドラッグするか、選択してハンドルを表示します。
+Selecciona una figura y arrastra un punto. Los círculos ajustan la curva.	Select a shape and drag a point. Use the circles to adjust the curve.	选择图形并拖动节点。用圆形手柄调整曲线。	図形を選び点をドラッグします。丸いハンドルで曲線を調整します。
+Edición de nodos finalizada. Los cambios se conservan en esta versión.	Node editing finished. This version keeps the changes.	节点编辑已结束。此版本保留修改。	ノード編集を終了しました。変更はこの版に残ります。
+Activa el ojo de esta capa para editar sus nodos.	Show this layer to edit its nodes.	请先显示图层再编辑节点。	レイヤーを表示してノードを編集します。
+Ctrl + Z para deshacer	Ctrl + Z to undo	Ctrl + Z 撤销	Ctrl + Z で元に戻す
+Ctrl + S para guardar el SVG	Ctrl + S to save SVG	Ctrl + S 保存 SVG	Ctrl + S で SVG を保存
+Color actualizado. Activa el ojo para mostrar esta capa.	Color updated. Click the eye to show the layer.	颜色已更新。点击眼睛以显示此图层。	色を更新しました。目のアイコンでレイヤーを表示します。
+Mover figura	Move shape	移动图形	図形を移動
+Arrastra la figura o usa las flechas. Mayús mueve 10 píxeles.	Drag the shape or use the arrow keys. Shift moves 10 pixels.	拖动图形或使用方向键。按住 Shift 移动 10 像素。	図形をドラッグするか矢印キーで移動します。Shift で 10 ピクセル移動します。
+Reflejar horizontalmente	Flip horizontally	水平翻转	左右反転
+Reflejar verticalmente	Flip vertically	垂直翻转	上下反転
+Girar 90° a la derecha	Rotate 90° clockwise	顺时针旋转 90°	右に 90° 回転
+Girar 90° a la izquierda	Rotate 90° counterclockwise	逆时针旋转 90°	左に 90° 回転
+Los ajustes se guardan en este equipo. Puedes pausar o borrar el aprendizaje desde Ajustes.	Settings are stored here. Pause or clear learning in Settings.	设置保存在本机。可在设置中暂停学习或清除记录。	設定は端末に保存されます。設定から学習を一時停止または削除できます。
+Illustrator busca formas y degradados editables. En imágenes complejas mantiene el trazado clásico.	Illustrator mode finds editable shapes and gradients. Complex images use classic tracing.	Illustrator 模式识别可编辑形状和渐变。复杂图像使用经典描摹。	Illustrator モードでは編集可能な図形とグラデーションを検出し、複雑な画像は標準トレースで処理します。
+Haz clic en una muestra para copiar el color.	Click a swatch to copy the color.	点击色块复制颜色。	色見本をクリックすると色をコピーできます。
+En Comparar, arrastra la división entre el original y el SVG.	In Compare, drag the divider between the original and the SVG.	对比时可拖动原图和 SVG 之间的分隔线。	比較では元画像と SVG の境界線をドラッグします。
+Información del trazado actual.	Current trace information.	当前描摹信息。	現在のトレース情報。
+Preproceso opcional	Optional preprocessing	可选预处理	前処理（任意）
+ComfyUI local	Local ComfyUI	本地 ComfyUI	ローカル ComfyUI
+Procesar con ComfyUI	Process with ComfyUI	使用 ComfyUI 处理	ComfyUI で処理
+ComfyUI sin conexión	ComfyUI offline	ComfyUI 离线	ComfyUI 未接続
+ComfyUI: sin comprobar	ComfyUI not checked	尚未检查 ComfyUI	ComfyUI 未確認
+Comprobando ComfyUI…	Checking ComfyUI…	正在检查 ComfyUI…	ComfyUI を確認中…
+● ComfyUI conectado (127.0.0.1:8188)	● ComfyUI online (127.0.0.1:8188)	● ComfyUI 已连接 (127.0.0.1:8188)	● ComfyUI 接続中 (127.0.0.1:8188)
+○ ComfyUI sin conexión (127.0.0.1:8188)	○ ComfyUI offline (127.0.0.1:8188)	○ ComfyUI 离线 (127.0.0.1:8188)	○ ComfyUI 未接続 (127.0.0.1:8188)
+Ampliar 2× · Lanczos	Upscale 2× · Lanczos	放大 2× · Lanczos	2 倍拡大 · Lanczos
+Ampliar 4× · UltraSharp	Upscale 4× · UltraSharp	放大 4× · UltraSharp	4 倍拡大 · UltraSharp
+Sin flujos disponibles	No workflows available	暂无工作流	ワークフローなし
+Falta la carpeta de flujos de VectorKai.	VectorKai's workflow folder is missing.	找不到 VectorKai 工作流文件夹。	VectorKai のワークフローフォルダーが見つかりません。
+Duplica el tamaño antes de trazar. Prueba esta opción con dibujos pequeños. No necesita un modelo adicional.	Doubles the size before tracing. Useful for small drawings. No extra model needed.	描摹前放大两倍，适用于小图。无需额外模型。	トレース前に 2 倍に拡大します。小さい画像に適しています。追加モデルは不要です。
+Requiere 4x-UltraSharp.pth en ComfyUI. Puede modificar líneas finas. Compara el SVG con la versión original.	Requires 4x-UltraSharp.pth in ComfyUI. Fine lines may change. Compare the SVG with the original.	ComfyUI 需安装 4x-UltraSharp.pth。可能改变细线，请对比 SVG 与原图。	ComfyUI に 4x-UltraSharp.pth が必要です。細い線が変わることがあるので元画像と比較してください。
+Usa únicamente flujos de confianza en formato API con una imagen de entrada y salida.	Use trusted API workflows with image input and output.	仅使用具有图片输入和输出的可信 API 工作流。	画像入出力を備えた信頼できる API 形式のワークフローを使用します。
+Inicia ComfyUI en este equipo y pulsa ↻. El resultado se añadirá a Versiones.	Start ComfyUI on this computer and click ↻. The result will appear in Versions.	在本机启动 ComfyUI 并点击 ↻。结果将添加到版本中。	この端末で ComfyUI を起動し ↻ を押します。結果は履歴に追加されます。
+Suelta un boceto aquí.	Drop a sketch here.	将草图拖到此处。	スケッチをここにドロップ。
+Boceto opcional	Optional sketch	可选草图	スケッチ（任意）
+Boceto	Sketch	草图	スケッチ
+Guiado	Guided	引导	ガイド
+Crudo	Raw	原始文本	直接入力
+un zorro rojo	a red fox	一只红狐狸	赤いキツネ
+naranja, cola frondosa	orange, bushy tail	橙色，蓬松的尾巴	オレンジ色、ふさふさの尻尾
+sentado, mirando a la izquierda	sitting, looking left	坐着，看向左边	座って左を向いている
+Ninguno	None	无	なし
+Ilustración plana	Flat illustration	扁平插画	フラットイラスト
+Pixel art	Pixel art	像素画	ドット絵
+Línea	Line art	线稿	線画
+Escribe el prompt completo	Enter the full prompt	输入完整提示词	プロンプトを入力
+Sujeto	Subject	主体	被写体
+Detalles	Details	细节	詳細
+Descripción (opcional)	Description (optional)	描述（可选）	説明（任意）
+Estilo de arte	Art style	艺术风格	画風
+Texto para modelos compatibles	Text for supported models	适用模型的提示词	対応モデル用テキスト
+Procesando en ComfyUI local…	Running local ComfyUI…	正在使用本地 ComfyUI 处理…	ローカル ComfyUI で処理中…
+Se conserva la versión anterior.	Previous version kept.	已保留上一版本。	以前のバージョンを保持しました。
+ComfyUI no devolvió una imagen.	ComfyUI did not return an image.	ComfyUI 未返回图片。	ComfyUI から画像が返されませんでした。
+No se encuentra la imagen seleccionada.	The selected image could not be found.	找不到所选图片。	選択した画像が見つかりません。
+Comprueba la versión de vectorkai-cli.exe para usar el modo automático.	Check the version of vectorkai-cli.exe for Automatic mode.	请检查 vectorkai-cli.exe 版本以使用自动模式。	自動モードには vectorkai-cli.exe のバージョンを確認してください。
+Perfil automático desconocido.	Unknown automatic profile.	未知的自动配置。	不明な自動設定です。
+Falta el puente de ComfyUI o el flujo local.	Missing ComfyUI bridge or local workflow.	缺少 ComfyUI 连接器或本地工作流。	ComfyUI 連携ファイルまたはローカルワークフローがありません。
+Falta vectorkai-cli.exe en la carpeta de VectorKai.	vectorkai-cli.exe is missing from the VectorKai folder.	VectorKai 文件夹中缺少 vectorkai-cli.exe。	VectorKai フォルダーに vectorkai-cli.exe がありません。
+No se pudo completar el análisis.	Analysis failed.	无法完成分析。	解析に失敗しました。
+No se pudo procesar la imagen. Comprueba el formato.	Could not process the image. Check the format.	无法处理图片，请检查格式。	画像を処理できませんでした。形式を確認してください。
+El SVG no está disponible. Vuelve a vectorizar.	SVG unavailable. Trace again.	SVG 不可用。请重新矢量化。	SVG がありません。再度トレースしてください。
+Muestra una capa para exportar.	Show a layer to export.	请显示一个图层再导出。	レイヤーを表示して書き出してください。
+Elige otro nombre para conservar la imagen original.	Choose a different name to keep the original image.	请选择其他文件名以保留原图。	元画像を保持するため別の名前を選んでください。
+No se pudo guardar	Save failed	保存失败	保存に失敗しました
+La versión cambió. Vuelve a guardar.	The version changed. Save again.	版本已更改，请重新保存。	バージョンが変わりました。もう一度保存してください。
+Muestra al menos una capa antes de guardar.	Show at least one layer before saving.	请先显示至少一个图层再保存。	少なくとも 1 つのレイヤーを表示してから保存してください。
+Guardado en	Saved to	已保存至	保存先
+Copiado al portapapeles.	Copied to clipboard.	已复制到剪贴板。	クリップボードにコピーしました。
+El SVG de esta versión cambió.	The SVG in this version changed.	此版本的 SVG 已更改。	このバージョンの SVG が変更されました。
+El SVG no tiene dimensiones válidas.	Invalid SVG dimensions.	SVG 尺寸无效。	SVG のサイズが正しくありません。
+Coordenada inválida.	Invalid coordinate.	坐标无效。	座標が正しくありません。
+Comando de trazado desconocido.	Unknown path command.	未知的路径命令。	不明なパスコマンドです。
+No se pudo guardar el idioma.	Could not save language preference.	无法保存语言设置。	言語設定を保存できませんでした。
+Abre o arrastra una imagen. Automático elige el perfil. En Manual puedes afinarlo y guardar un SVG o PNG para que el programa aprenda tus ajustes.\n\nIllustrator conserva formas y degradados cuando es posible. Las letras se convierten en contornos. SVG clásico admite agrupación.\n\nEn Comparar, arrastra la división. Usa la rueda para ampliar y haz doble clic para encajar.\n\nEn Capas, pulsa el ojo para mostrar, la muestra para cambiar color o el nombre para seleccionar. Pulsa N y arrastra el interior de una figura para moverla, un cuadrado para mover un nodo o un círculo para ajustar la curva. Usa la barra superior para reflejar o girar. Mayús y las flechas mueven 10 píxeles. Esc sale. Ctrl + Z deshace y Ctrl + Y rehace.\n\nSolo se exportan las capas visibles. Guarda antes de cerrar. Ctrl + W quita la imagen y vuelve a Inicio. En Ajustes puedes cambiar de idioma y gestionar el aprendizaje.\n\nCtrl + Mayús + S guarda el proyecto VKP con la imagen y las versiones. Ctrl + Mayús + O lo abre. En Capas, arrastra para ordenar o haz clic derecho para editar. Archivo → Optimizar nodos actúa en los trazados visibles sin bloqueo.\n\nCtrl + Mayús + A exporta las capas visibles a Illustrator con VectorCraft local. Archivo → Exportar AI 7 clásico funciona sin conversor y aproxima las transparencias sobre blanco.	Open or drop an image. Automatic selects the profile. Use Manual to refine it. Save SVG or PNG in Manual to learn the settings.\n\nIllustrator preserves shapes and gradients where possible. Text becomes outlines. Classic SVG supports grouping.\n\nDrag the divider in Compare. Use the wheel to zoom and double-click to fit.\n\nIn Layers, click the eye, swatch or name to show, recolor or select. Press N to edit a shape. Drag its interior to move it, a square to move a node or a circle to adjust a curve. Use the top toolbar to flip or rotate. Shift + arrow moves 10 pixels. Esc exits. Ctrl + Z undoes and Ctrl + Y redoes.\n\nOnly visible layers are exported. Save before closing. Ctrl + W closes the image and returns home. Settings lets you change language or manage learning.\n\nCtrl + Shift + S saves the VKP project with the image and versions. Ctrl + Shift + O opens it. In Layers, drag to reorder or right-click to edit. File → Optimize nodes affects visible, unlocked paths.\n\nCtrl + Shift + A exports visible layers to Illustrator with local VectorCraft. File → Export legacy AI 7 works without a converter and blends transparency against white.	打开或拖入图片。自动模式会选择配置，可在手动模式下微调。在手动模式中保存 SVG 或 PNG 即可学习设置。\n\nIllustrator 模式会尽量保留形状和渐变。文字将转换为轮廓。经典 SVG 支持分组。\n\n拖动对比分隔线，使用滚轮缩放，双击适合窗口。\n\n在图层面板点击眼睛、色块或名称可切换显示、更改颜色或选择图形。按 N 编辑图形。拖动内部可移动图形，拖动方形节点或圆形手柄可调整曲线。使用顶部工具栏翻转或旋转。Shift 加方向键移动 10 像素。Esc 退出。Ctrl + Z 撤销，Ctrl + Y 重做。\n\n仅导出可见图层。请先保存。Ctrl + W 关闭图片并返回主页。在设置中可更改语言或管理学习记录。\n\nCtrl + Shift + S 将图像和版本保存为 VKP 项目。Ctrl + Shift + O 打开项目。拖动图层排序，右键编辑。「文件 → 优化节点」仅处理可见且未锁定的路径。\n\nCtrl + Shift + A 使用本地 VectorCraft 导出可见图层。文件 → 导出旧版 AI 7 无需转换器，会将透明部分与白色混合。	画像を開くかドロップします。自動で種類を判定し、手動で微調整できます。手動で SVG または PNG を保存すると設定を学習します。\n\nIllustrator モードでは可能な限り図形とグラデーションを保持します。文字は輪郭に変換されます。標準 SVG ではグループ化できます。\n\n比較画面では境界線をドラッグします。ホイールで拡大縮小、ダブルクリックで全体表示します。\n\nレイヤーで目、色、名前をクリックして表示、色の変更、選択ができます。N で図形を編集します。内部をドラッグして移動し、四角でノード、丸で曲線を調整します。上のツールバーで反転や回転ができます。Shift と矢印キーで 10 ピクセル移動します。Esc で終了、Ctrl + Z で元に戻し、Ctrl + Y でやり直します。\n\n表示中のレイヤーのみ書き出されます。閉じる前に保存してください。Ctrl + W で画像を閉じてホームに戻ります。設定から言語や学習を管理できます。\n\nCtrl + Shift + S で画像とバージョンを VKP に保存し、Ctrl + Shift + O で開きます。レイヤーはドラッグで移動、右クリックで編集できます。「ファイル → ノードを最適化」は表示中かつロックされていないパスに適用されます。\n\nCtrl + Shift + A でローカルの VectorCraft を使って表示中のレイヤーを書き出します。「ファイル → 旧形式の AI 7 で書き出し」では変換ツールが不要で、透明部分を白い背景に合成します。
+Gris Oscuro	Dark gray	深灰色	ダークグレー
+Capa	Layer	图层	レイヤー
+Proyecto	Project	项目	プロジェクト
+Abrir proyecto	Open project	打开项目	プロジェクトを開く
+Abrir proyecto…	Open project…	打开项目…	プロジェクトを開く…
+Guardar proyecto…	Save project…	保存项目…	プロジェクトを保存…
+Imágenes y proyectos	Images and projects	图像和项目	画像とプロジェクト
+PNG, JPG, WebP, BMP y proyectos VKP.	PNG, JPG, WebP, BMP and VKP projects.	支持 PNG、JPG、WebP、BMP 和 VKP 项目。	PNG、JPG、WebP、BMP、VKP プロジェクトに対応。
+Proyecto abierto	Project opened	项目已打开	プロジェクトを開きました
+No se pudo abrir el proyecto.	Could not open the project.	无法打开项目。	プロジェクトを開けませんでした。
+No se pudo guardar el proyecto.	Could not save the project.	无法保存项目。	プロジェクトを保存できませんでした。
+Proyecto dañado o incompatible.	Damaged or incompatible project.	项目已损坏或不兼容。	プロジェクトが破損しているか互換性がありません。
+Hay cambios sin guardar. ¿Continuar y descartarlos?	Discard unsaved changes and continue?	要放弃未保存的更改并继续吗？	未保存の変更を破棄して続行しますか？
+Subir capa	Move layer up	上移图层	レイヤーを上へ
+Bajar capa	Move layer down	下移图层	レイヤーを下へ
+Bloquear o desbloquear	Lock or unlock	锁定或解锁	ロック切替
+Bloquear	Lock	锁定	ロック
+Desbloquear	Unlock	解锁	ロック解除
+Duplicar	Duplicate	复制图层	複製
+Más	More	更多	その他
+Renombrar…	Rename…	重命名…	名前を変更…
+Opacidad…	Opacity…	不透明度…	不透明度…
+Combinar capas	Merge layers	合并图层	レイヤーを結合
+Optimizar nodos…	Optimize nodes…	优化节点…	ノードを最適化…
+Eliminar capa	Delete layer	删除图层	レイヤーを削除
+Copia	Copy	副本	コピー
+Grupo	Group	组	グループ
+Varios	Mixed	混合	混合
+Capa bloqueada	Layer locked	图层已锁定	レイヤーはロック中です
+Conserva al menos una capa.	Keep at least one layer.	请至少保留一个图层。	レイヤーを1つ以上残してください。
+Selecciona dos o más capas visibles con Ctrl.	Ctrl-click two or more visible layers.	按住 Ctrl 选择至少两个可见图层。	Ctrl キーで表示中のレイヤーを2つ以上選択してください。
+Nombre de la capa	Layer name	图层名称	レイヤー名
+Opacidad de las figuras (%)	Shape opacity (%)	形状不透明度 (%)	図形の不透明度 (%)
+Tolerancia de nodos (px)	Node tolerance (px)	节点容差 (px)	ノードの許容誤差 (px)
+Nodos eliminados · {0}	Nodes removed · {0}	已移除节点 · {0}	削除したノード · {0}
+Esta capa está bloqueada o contiene varios rellenos.	This layer is locked or has multiple fills.	此图层已锁定或包含多种填充。	このレイヤーはロック中か、複数の塗りがあります。
+Arrastra para ordenar. Ctrl + clic selecciona varias. Clic derecho para editar.	Drag to sort. Ctrl-click to select multiple layers. Right-click to edit.	拖动排序，Ctrl + 单击多选，右键编辑。	ドラッグで並べ替え、Ctrl + クリックで複数選択、右クリックで編集。
+Guardar VKP	Save VKP	保存 VKP	VKP を保存
+Ctrl + Mayús + S para guardar el proyecto	Ctrl + Shift + S to save project	Ctrl + Shift + S 保存项目	Ctrl + Shift + S でプロジェクトを保存
+Exportar a Illustrator (.ai)…	Export to Illustrator (.ai)…	导出为 Illustrator (.ai)…	Illustrator 形式で書き出し (.ai)…
+Exportar AI 7 clásico…	Export legacy AI 7…	导出旧版 AI 7…	旧形式の AI 7 で書き出し…
+Elegir conversor AI…	Choose AI converter…	选择 AI 转换器…	AI 変換ツールを選択…
+Conversor AI configurado.	AI converter configured.	已设置 AI 转换器。	AI 変換ツールを設定しました。
+Exportando a Illustrator…	Exporting to Illustrator…	正在导出为 Illustrator…	Illustrator 形式で書き出し中…
+Archivo AI incompleto.	Incomplete AI file.	AI 文件不完整。	AI ファイルが不完全です。
+No se pudo generar el AI.	Could not create the AI file.	无法创建 AI 文件。	AI ファイルを作成できませんでした。
+Configura VectorCraft en Ajustes para exportar AI moderno.	Set up VectorCraft in Settings to export modern AI.	请在设置中配置 VectorCraft 以导出新版 AI。	現行 AI 形式で書き出すには設定で VectorCraft を指定してください。
+Elige vectorcraft-cli.exe para AI moderno. También puedes exportar AI 7 clásico desde Archivo. ¿Buscar el conversor?	Select vectorcraft-cli.exe for modern AI. Legacy AI 7 is also available from File. Browse for the converter?	新版 AI 需要选择 vectorcraft-cli.exe。也可以从文件菜单导出旧版 AI 7。要查找转换器吗？	現行 AI 形式には vectorcraft-cli.exe を指定します。「ファイル」から旧形式の AI 7 も選べます。変換ツールを探しますか？
+AI 7 aproxima las transparencias sobre blanco. Para conservarlas usa AI moderno. ¿Continuar con AI 7?	AI 7 blends transparency against white. Use modern AI to preserve it. Continue with AI 7?	AI 7 会将透明部分与白色混合。新版 AI 可以保留透明度。继续使用 AI 7 吗？	AI 7 は透明部分を白い背景に合成します。透明度を保つには現行 AI 形式をお使いください。AI 7 で続行しますか？
+Se agotó el tiempo de exportación AI.	AI export timed out.	导出 AI 超时。	AI の書き出しがタイムアウトしました。
+Revisa la exportación AI.	Check the exported AI file.	请检查导出的 AI 文件。	書き出した AI ファイルを確認してください。
+Exportar AI	Export AI	导出 AI	AI 書き出し
+Texto	Text	文字	テキスト
+Revisar texto	Review text	校对文字	テキストを確認
+Texto detectado	Detected text	检测到的文字	検出したテキスト
+Reconocer objetos y texto al vectorizar	Recognize objects and text when tracing	矢量化时识别物体和文字	ベクター化時に物体と文字を認識
+Reconocimiento activo para la próxima vectorización.	Recognition enabled for the next trace.	下次矢量化时启用识别。	次のベクター化で認識を有効にします。
+Reconocimiento desactivado para la próxima vectorización.	Recognition disabled for the next trace.	下次矢量化时关闭识别。	次のベクター化で認識を無効にします。
+Reconocimiento no disponible	Recognition unavailable	识别不可用	認識できません
+OCR no disponible	OCR unavailable	OCR 不可用	OCR は利用できません
+Revisa la lectura. Si borras una línea, se conservan sus trazados.	Check the result. Clearing a line keeps its outlines.	请核对结果。清空一行后仍会保留轮廓。	読み取り結果を確認してください。行を消しても輪郭は残ります。
+Exportar copia con texto editable	Export a copy with editable text	导出含可编辑文字的副本	編集可能なテキストでコピーを書き出す
+Fuente aproximada. Las letras artísticas, curvas o multicolor conservan sus trazados. Puedes copiar su lectura.	Approximate font. Artistic, curved or multicolor lettering keeps its outlines. You can copy its text.	字体为近似字体。艺术字、弧形或多色文字保留轮廓。可复制识别结果。	フォントは近似です。装飾文字、曲線上の文字、多色文字は輪郭を保持します。認識結果はコピーできます。
+No hay líneas visibles compatibles.	No compatible visible lines.	没有符合条件的可见文字行。	対応する表示中の行がありません。
+Copiar	Copy	复制	コピー
+Negrita	Bold	粗体	太字
+Ojo izquierdo	Left eye	左眼	左の目
+Ojo derecho	Right eye	右眼	右の目
+Mejilla izquierda	Left cheek	左脸颊	左の頬
+Mejilla derecha	Right cheek	右脸颊	右の頬
+Rostro	Face	脸部	顔
+Cuerpo	Body	身体	体
+Cuerpo y cabeza	Body and head	身体和头部	体と頭
+Silueta	Silhouette	轮廓	シルエット
+Boca	Mouth	嘴巴	口
+Nariz	Nose	鼻子	鼻
+Motor gráfico	Graphics engine	图形引擎	グラフィックエンジン
+Dibujo local de curvas, degradados y capas. Selección espacial y exportación PNG.	Local rendering of curves, gradients and layers. Spatial selection and PNG export.	本地绘制曲线、渐变和图层。支持空间选择和 PNG 导出。	曲線、グラデーション、レイヤーをローカル描画。空間選択と PNG 書き出し。
+Exportar PNG a 2×…	Export PNG at 2×…	导出 2 倍 PNG…	2倍で PNG を書き出す…
+El PNG a 2× supera 8192 px o 32 MP. Usa la vista en PNG o el SVG.	The 2× PNG exceeds 8192 px or 32 MP. Use the PNG preview or SVG.	2 倍 PNG 超过 8192 像素或 3200 万像素。请使用 PNG 预览或 SVG。	2倍の PNG が 8192 px または 3200 万画素を超えます。プレビュー PNG または SVG を使用してください。
+Marcar como texto…	Mark as text…	标记为文字…	テキストとして指定…
+Texto de la selección	Selected text	所选内容的文字	選択範囲のテキスト
+
+Triángulo	Triangle	三角形	三角形
+Geometría.png	Geometry.png	几何.png	図形.png
+Editor de texto	Text editor	文字编辑器	テキストエディター
+Editor de texto · T	Text editor · T	文字编辑器 · T	テキストエディター · T
+Capa de texto	Text layer	文字图层	テキストレイヤー
+Nuevo texto	New text	新建文字	新規テキスト
+Fuente	Font	字体	フォント
+Altura (px)	Height (px)	高度 (px)	高さ (px)
+Vista previa	Preview	预览	プレビュー
+Aplicar al lienzo	Apply to canvas	应用到画布	キャンバスに適用
+Elige otra fuente o estilo.	Choose a different font or style.	请选择其他字体或样式。	別のフォントまたはスタイルを選択してください。
+Revisa el texto y su altura.	Check the text and its height.	请检查文字和高度。	テキストと高さを確認してください。
+Se creará una capa centrada. Pulsa N para moverla.	A centered layer will be created. Press N to move it.	将创建居中图层。按 N 移动。	中央にレイヤーを作成します。N キーで移動できます。
+Se sustituirán los contornos de esta línea por la fuente elegida. Ctrl + Z deshace el cambio.	The chosen font will replace this line’s outlines. Press Ctrl + Z to undo.	所选字体将替换此行轮廓。按 Ctrl + Z 撤销。	この行の輪郭を選択したフォントで置き換えます。Ctrl + Z で元に戻せます。
+El texto se reducirá para caber en el lienzo.	Text will shrink to fit the canvas.	文字将缩小以适应画布。	キャンバスに収まるように縮小します。
+Mantener las fuentes del editor	Keep fonts from the text editor	保留编辑器中设置的字体	エディターのフォントを保持
+Aplicar corrige la lectura. Para cambiar el dibujo, usa el editor de texto.	Apply corrects the transcript. To change the artwork, use the text editor.	应用只会更正识别内容。请使用文字编辑器更改图形。	適用は読み取り結果を修正します。図形の変更にはテキストエディターを使います。
+Pluma · P	Pen · P	钢笔 · P	ペン · P
+Color de pluma	Pen color	钢笔颜色	ペンの色
+Grosor del trazo	Stroke width	描边宽度	線幅
+Terminar	Finish	完成	完了
+Cerrar	Close	闭合	閉じる
+Cancelar · Esc	Cancel · Esc	取消 · Esc	キャンセル · Esc
+Trazo abierto · Intro	Open stroke · Enter	开放路径 · Enter	開いたパス · Enter
+Cerrar y rellenar	Close and fill	闭合并填充	閉じて塗りつぶす
+Figura de pluma	Pen shape	钢笔形状	ペン図形
+Trazo de pluma	Pen stroke	钢笔描边	ペンの線
+Pluma · Clic para rectas, arrastra para curvas. Intro termina el trazo. Clic en el inicio para rellenar.	Pen · Click for lines, drag for curves. Enter ends the stroke. Click the first point to fill.	钢笔 · 单击绘制直线，拖动绘制曲线。按 Enter 结束描边。单击起点填充。	ペン · クリックで直線、ドラッグで曲線。Enter で確定。始点をクリックして塗りつぶします。
+Trazo creado · Doble clic para añadir un nodo. Clic derecho para editarlo. P para dibujar otro.	Path created · Double-click to add a node. Right-click to edit it. Press P to draw another.	路径已创建 · 双击添加节点，右击编辑，按 P 绘制新路径。	パスを作成しました · ダブルクリックで点を追加し、右クリックで編集します。P で新規作成。
+Termina o cierra el trazo antes de continuar. Esc lo cancela.	Finish or close your path before continuing. Press Esc to cancel.	请先完成或闭合路径，按 Esc 取消。	先にパスを確定または閉じてください。Esc でキャンセルできます。
+No se puede aplicar a este nodo.	This action is unavailable for this node.	此节点不支持该操作。	このアンカーには適用できません。
+Haz doble clic sobre el borde de la figura seleccionada.	Double-click the edge of the selected shape.	双击所选形状的边缘。	選択した図形の輪郭をダブルクリックしてください。
+Añadir nodo	Add node	添加节点	アンカーを追加
+Nodo suave	Smooth node	平滑节点	スムーズポイント
+Esquina	Corner	角点	コーナー
+Eliminar nodo	Delete node	删除节点	アンカーを削除
+Doble clic en el borde para añadir un nodo. Clic derecho para editarlo.	Double-click the edge to add a node. Right-click to edit it.	双击边缘添加节点，右击进行编辑。	輪郭をダブルクリックして点を追加し、右クリックで編集します。
+Pluma cancelada. Pulsa P para empezar otro trazo.	Pen canceled. Press P to start another path.	已取消绘制。按 P 开始新路径。	描画をキャンセルしました。P で新しいパスを描けます。
+Licencias	Licenses	许可证	ライセンス
+Avisos de terceros	Third-party notices	第三方声明	サードパーティの表記
+Puedes elegir MIT o Apache 2.0 para el código de VectorKai.	You can use the VectorKai code under either MIT or Apache 2.0.	你可以选择 MIT 或 Apache 2.0 许可证使用 VectorKai 代码。	VectorKai のコードには MIT または Apache 2.0 のいずれかを選べます。
+Cerrar ventana	Close window	关闭窗口	ウィンドウを閉じる

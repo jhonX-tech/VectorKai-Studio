@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 960 600" width="960" height="600">
+  <defs>
+    <linearGradient id="grad-2" gradientUnits="userSpaceOnUse" x1="387.1280" y1="43.5058" x2="562.8720" y2="294.4942">
+      <stop offset="0" stop-color="#6829c9" stop-opacity="1.0000"/>
+      <stop offset="0.4600" stop-color="#d2346f" stop-opacity="1.0000"/>
+      <stop offset="1" stop-color="#ffa500" stop-opacity="1.0000"/>
+    </linearGradient>
+    <radialGradient id="grad-3" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#7cfbd2" stop-opacity="1.0000"/>
+      <stop offset="1" stop-color="#016984" stop-opacity="1.0000"/>
+    </radialGradient>
+    <linearGradient id="grad-5" gradientUnits="userSpaceOnUse" x1="384.8077" y1="310.1580" x2="562.1923" y2="558.8420">
+      <stop offset="0" stop-color="#f22252" stop-opacity="1.0000"/>
+      <stop offset="0.4600" stop-color="#d3346f" stop-opacity="1.0000"/>
+      <stop offset="1" stop-color="#ffa501" stop-opacity="1.0000"/>
+    </linearGradient>
+    <radialGradient id="grad-6" cx="0.4650" cy="0.4550" r="50%">
+      <stop offset="0" stop-color="#01bafc" stop-opacity="1.0000"/>
+      <stop offset="1" stop-color="#2f1892" stop-opacity="1.0000"/>
+    </radialGradient>
+  </defs>
+  <g id="Fondo-001" inkscape:groupmode="layer" inkscape:label="Fondo 001" data-color="#ffffff" data-shapes="1">
+    <rect x="0" y="0" width="960" height="600" id="obj-001" fill="#ffffff"/>
+  </g>
+  <g id="Circulo-Degradado-002" inkscape:groupmode="layer" inkscape:label="Circulo Degradado 002" data-color="#2b9b9f" data-shapes="1">
+    <circle cx="760.544" cy="168.595" r="109.982" id="obj-002" fill="url(#grad-3)"/>
+  </g>
+  <g id="Circulo-003" inkscape:groupmode="layer" inkscape:label="Circulo 003" data-color="#ff6820" data-shapes="1">
+    <circle cx="188.575" cy="168.641" r="109.945" id="obj-003" fill="#ff6820"/>
+  </g>
+  <g id="Circulo-Degradado-004" inkscape:groupmode="layer" inkscape:label="Circulo Degradado 004" data-color="#cd4767" data-shapes="1">
+    <circle cx="474.579" cy="168.651" r="109.939" id="obj-004" fill="url(#grad-2)"/>
+  </g>
+  <g id="Triangulo-Degradado-005" inkscape:groupmode="layer" inkscape:label="Triangulo Degradado 005" data-color="#1e56bb" data-shapes="1">
+    <polygon points="785.483,326.024 843.084,565.649 628.348,516.232" id="obj-005" fill="url(#grad-6)"/>
+  </g>
+  <g id="Triangulo-Degradado-006" inkscape:groupmode="layer" inkscape:label="Triangulo Degradado 006" data-color="#e04b53" data-shapes="1">
+    <polygon points="364.498,323.998 584.500,544.000 364.377,544.000" id="obj-006" fill="url(#grad-5)"/>
+  </g>
+  <g id="Triangulo-007" inkscape:groupmode="layer" inkscape:label="Triangulo 007" data-color="#222238" data-shapes="1">
+    <polygon points="188.500,323.991 298.496,544.000 78.504,544.000" id="obj-007" fill="#222238"/>
+  </g>
+</svg>
