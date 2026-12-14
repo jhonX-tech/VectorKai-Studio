@@ -3,7 +3,8 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
-const jsx = fs.readFileSync('scripts/CapasIllustrator.jsx','utf8').replace(/^#target.*\n/,'');
+// Illustrator interpreta #target. Node necesita el cuerpo sin la directiva, tanto con LF como con CRLF.
+const jsx = fs.readFileSync('scripts/CapasIllustrator.jsx','utf8').replace(/^#target.*\r?\n/,'');
 const svg = fs.readFileSync('pruebas/Diseno.svg','utf8');
 const groups = [...svg.matchAll(/<g id="([^"]+)"/g)].map(m=>m[1]);
 assert.equal(groups.length,19);
