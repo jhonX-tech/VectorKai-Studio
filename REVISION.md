@@ -1,3 +1,15 @@
+# VectorKai Studio Beta 0.5.2
+
+[Cómo extraer líneas centrales y validar sus rutas](CENTRO.md)
+
+# VectorKai Studio 0.5.1
+
+[Entrenamiento, límites y validación del reconocimiento de rectas](LINEAS.md)
+
+# VectorKai Studio Beta 0.5.0
+
+[Guía de las funciones nuevas](PRODUCCION.md). Conserva las correcciones de exportación segura y lotes de la revisión local 0.4.2.
+
 # VectorKai Studio Beta 0.4.2 · jhonX-tech
 
 13 de diciembre de 2026 · Pluma y edición de nodos para Windows x64

@@ -205,7 +205,7 @@ namespace VectorKai.Ui
                         if(d.ShowDialog(Shell)!=DialogResult.OK || round!=_ready)return;
                         if(!string.Equals(Path.GetExtension(d.FileName),".svg",StringComparison.OrdinalIgnoreCase))
                             throw new InvalidDataException("*.svg");
-                        File.WriteAllText(d.FileName,xml,new UTF8Encoding(false));
+                        PublishExport(d.FileName,".svg",tmp=>File.WriteAllText(tmp,xml,new UTF8Encoding(false)));
                         _status.Text="Guardado en "+Path.GetFileName(d.FileName);
                     }
                 }

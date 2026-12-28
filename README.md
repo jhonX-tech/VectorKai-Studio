@@ -1,10 +1,10 @@
-# VectorKai Studio · Beta 0.4.2
+# VectorKai Studio · Beta 0.5.2
 
 **De un diseñador para diseñadores.** Convertí un PNG, JPG, WebP o BMP en un SVG editable en tu PC. Ajustá los colores por capa, retocá las curvas con la pluma y guardá el proyecto para continuar después. El trazado funciona sin conexión y sin cuenta.
 
 **From a designer, for designers.** Turn a PNG, JPG, WebP or BMP into an editable SVG on your PC. Recolor individual layers, refine curves with the pen tool, and save your project for later. Tracing works offline without an account.
 
-**Windows 10 / 11 · x64** &nbsp; · &nbsp; [Instalador / Installer](https://github.com/jhonX-tech/VectorKai-Studio/releases/download/v0.4.2-beta/VectorKai-0.4.2-Setup-x64.exe) &nbsp; · &nbsp; [Portátil / Portable ZIP](https://github.com/jhonX-tech/VectorKai-Studio/releases/download/v0.4.2-beta/VectorKai-0.4.2-portatil-x64.zip) &nbsp; · &nbsp; [SHA-256](https://github.com/jhonX-tech/VectorKai-Studio/releases/download/v0.4.2-beta/SHA256SUMS.txt)
+**Windows 10 / 11 · x64** &nbsp; · &nbsp; [Instalador / Installer](https://github.com/jhonX-tech/VectorKai-Studio/releases/download/v0.5.2-beta/VectorKai-0.5.2-Setup-x64.exe) &nbsp; · &nbsp; [Portátil / Portable ZIP](https://github.com/jhonX-tech/VectorKai-Studio/releases/download/v0.5.2-beta/VectorKai-0.5.2-portatil-x64.zip) &nbsp; · &nbsp; [SHA-256](https://github.com/jhonX-tech/VectorKai-Studio/releases/download/v0.5.2-beta/SHA256SUMS.txt)
 
 [![Apoyar VectorKai en Ko-fi / Support VectorKai on Ko-fi](.github/ko-fi.svg)](https://ko-fi.com/jhonxtech)
 
@@ -12,11 +12,23 @@
 | :---: | :---: | :---: |
 | [![Comparación entre los píxeles del original y el SVG](pruebas/01-Vectorizar.png)](pruebas/01-Vectorizar.png) | [![Variantes de color de una misma ilustración](pruebas/02-Capas.png)](pruebas/02-Capas.png) | [![Edición del contorno de un ojo con curvas Bézier](pruebas/03-Curvas.png)](pruebas/03-Curvas.png) |
 
-[Instalación](#instalar-la-beta-042) · [English quick start](#english-quick-start) · [Licencias](#licencias) · [Reportar un fallo / Report a bug](https://github.com/jhonX-tech/VectorKai-Studio/issues)
+[Instalación](#instalar-la-beta-052) · [English quick start](#english-quick-start) · [Licencias](#licencias) · [Reportar un fallo / Report a bug](https://github.com/jhonX-tech/VectorKai-Studio/issues)
+
+## Línea central · Centerline tracing
+
+![El eje naranja sobre cada trazo original](pruebas/Comparar.png)
+
+Abrí la [imagen de prueba](pruebas/Trazos.png) y elegí **Archivo → Producción → Línea central**. Pulsá **Calcular eje** y después **Crear versión** para editar los recorridos sin relleno. En los cruces pueden aparecer varias ramas. Revisá el resultado y la escala antes de cortar.
+
+Open the [sample image](pruebas/Trazos.png) and choose **File → Production → Centerline**. Select **Trace centerline**, then **Create version**. Intersections can split into several paths. Check the paths and physical scale before cutting.
+
+- [Línea central y uso desde consola](CENTRO.md)
+- [Lotes SVG, corte DXF, separación RGB y recuperación](PRODUCCION.md)
+- [Entrenamiento y evaluación del reconocimiento de rectas](LINEAS.md)
 
 ## English quick start
 
-1. On 64-bit Windows 10 or 11 with .NET Framework 4.8, run the installer or unzip the portable edition into a new folder and open **VectorKai.exe**. These beta builds are unsigned. Check the SHA-256 file before running them. If an older 0.4 beta is installed, use a separate portable folder or uninstall that version before installing this one.
+1. On 64-bit Windows 10 or 11 with .NET Framework 4.8, run the installer or unzip the portable edition into a new folder and open **VectorKai.exe**. These beta builds are unsigned. Check the SHA-256 file before running them. If an older 0.5 beta is installed, use a separate portable folder or uninstall that version before installing this one.
 2. Choose **English** from the globe menu. Drag in a logo or try the geometry sample. Compare the original with the trace, then change a color in **Layers**.
 3. Press **P** to draw a path, **N** to edit nodes, or **T** to add text. Save a **VKP** project to keep editing in VectorKai. Export **SVG** to work in another vector editor.
 
@@ -41,12 +53,12 @@ Vectorizador local de PNG, JPG, BMP y WebP a SVG editable. El motor de trazado e
 
 Consulta [Ayuda → Licencias](pruebas/Licencias.png) para leer los textos originales sin conexión. Las dependencias externas conservan sus propias licencias. Los [avisos de terceros](THIRD-PARTY-NOTICES.txt) identifican los paquetes de Cargo.lock, sus versiones y los términos correspondientes.
 
-## Instalar la beta 0.4.2
+## Instalar la beta 0.5.2
 
 Windows 10 u 11 de 64 bits con .NET Framework 4.8. Elige una de estas opciones.
 
-- **Asistente**. Abre **VectorKai-0.4.2-Setup-x64.exe**. Elige si quieres accesos en Inicio y en el escritorio. La instalación se guarda en %LOCALAPPDATA%\Programs\VectorKai Studio Beta 0.4. Si ya tienes la beta 0.4 instalada, usa la edición portátil en una carpeta independiente o retira la versión anterior antes de ejecutar este instalador. Conserva tus archivos VKP en Documentos.
-- **Portátil**. Extrae **VectorKai-0.4.2-portatil-x64.zip** en una carpeta nueva y abre **VectorKai.exe**. Mantén los archivos juntos.
+- **Asistente**. Abre **VectorKai-0.5.2-Setup-x64.exe**. Elige si quieres accesos en Inicio y en el escritorio. La instalación se guarda en %LOCALAPPDATA%\Programs\VectorKai Studio Beta 0.5. Si ya tienes la beta 0.5 instalada, usa la edición portátil en una carpeta independiente o retira la versión anterior antes de ejecutar este instalador. Conserva tus archivos VKP en Documentos.
+- **Portátil**. Extrae **VectorKai-0.5.2-portatil-x64.zip** en una carpeta nueva y abre **VectorKai.exe**. Mantén los archivos juntos.
 - **Código fuente**. Sigue [Compilar y comprobar](#compilar-y-comprobar). Los ejecutables se distribuyen aparte del repositorio.
 
 [Ver el asistente de instalación](pruebas/Asistente.png). Esta distribución está sin firma digital. Compara el SHA-256 del archivo con el indicado en SHA256SUMS.txt. Para desinstalar usa Aplicaciones instaladas de Windows. Puedes conservar tus proyectos en Documentos. Al retirar la beta se conservan los proyectos, las preferencias y los archivos modificados.
@@ -279,7 +291,7 @@ Se necesita Rust estable con Cargo, herramientas de enlace MSVC y .NET Framework
 cargo build -p vectorkai-core --release --target wasm32-unknown-unknown
 ```
 
-Para generar el instalador y la edición portátil ejecuta **.\scripts\CrearInstalador.ps1 -Probar** después de compilar. La salida está en target\distribucion042. La prueba usa una carpeta temporal sin registrar la aplicación y comprueba la instalación con y sin accesos, la desinstalación y la conservación de archivos modificados.
+Para generar el instalador y la edición portátil ejecuta **.\scripts\CrearInstalador.ps1 -Probar** después de compilar. La salida está en target\distribucion052. La prueba usa una carpeta temporal sin registrar la aplicación y comprueba la instalación con y sin accesos, la desinstalación y la conservación de archivos modificados.
 
 Cierra la aplicación antes de recompilar. La opción de pruebas ejecuta rustfmt, pruebas de Rust, Clippy y una prueba de ventana fuera de pantalla. Genera ejemplos y capturas en `target\qa`. Para compilar WebAssembly se necesita el destino de Rust correspondiente. El espacio de trabajo Rust declara MIT o Apache-2.0 en Cargo.toml. La portada y los identificadores de marca se mantienen separados del código.
 

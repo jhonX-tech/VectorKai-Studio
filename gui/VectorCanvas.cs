@@ -184,6 +184,14 @@ namespace VectorKai.Ui
             float scale=Math.Min(Math.Max(1,Width-154f)/w,Math.Max(1,Height-(Height>500?80f:42f))/h)*_zoom;
             return new RectangleF((Width-w*scale)/2+_offset.X,(Height-h*scale)/2+_offset.Y,w*scale,h*scale);
         }
+        internal bool AdjustComparison(Keys key){
+            if(_mode!=1 || Original==null || Vector==null)return false;
+            if(key==(Keys.Alt|Keys.Left))_split=Math.Max(.025f,_split-.05f);
+            else if(key==(Keys.Alt|Keys.Right))_split=Math.Min(.975f,_split+.05f);
+            else if(key==(Keys.Alt|Keys.Home))_split=.5f;
+            else return false;
+            Invalidate();return true;
+        }
         private bool OnDivider(Point pt) {
             if(_mode!=1 || Vector==null || Original==null)return false;
             var b=RectangleF.Intersect(ClientRectangle,Frame());

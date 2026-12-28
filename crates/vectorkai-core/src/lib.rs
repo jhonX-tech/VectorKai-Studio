@@ -15,6 +15,8 @@ pub mod error;
 pub mod fitter;
 pub mod ir;
 pub mod layers;
+mod line_features;
+mod line_model;
 pub mod mosaic;
 pub mod oklab;
 pub mod primitives;

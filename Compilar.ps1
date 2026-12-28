@@ -34,7 +34,7 @@ try {
     }
     if ($LASTEXITCODE -ne 0) { throw "No se pudo compilar el motor." }
     $flags = @('/nologo','/codepage:65001','/warnaserror+','/optimize+','/r:System.dll',
-        '/r:System.Drawing.dll','/r:System.Windows.Forms.dll','/r:System.IO.Compression.dll','/r:System.Xml.Linq.dll','/r:System.Xml.dll','/win32icon:assets\vectorkai.ico','/resource:assets\Portada.png,VectorKai.Marca','/resource:gui\Idiomas.tsv,VectorKai.Idiomas')
+        '/r:System.Drawing.dll','/r:System.Windows.Forms.dll','/r:System.IO.Compression.dll','/r:System.IO.Compression.FileSystem.dll','/r:System.Xml.Linq.dll','/r:System.Xml.dll','/win32icon:assets\vectorkai.ico','/resource:assets\Portada.png,VectorKai.Marca','/resource:gui\Idiomas.tsv,VectorKai.Idiomas')
     foreach($doc in 'LICENSE-MIT','LICENSE-APACHE','THIRD-PARTY-NOTICES.txt'){
         $flags += "/resource:$doc,VectorKai.$doc"
     }
@@ -44,7 +44,7 @@ try {
     $metadata = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\UnionMetadata\10.*\Windows.winmd" | Sort-Object FullName -Descending | Select-Object -First 1
     if (!$metadata) {throw "Instala Windows 10/11 SDK con Windows.winmd para compilar el OCR."}
     $flags += '/r:' + $metadata.FullName
-    $sources = @('gui\LayerModel.cs','gui\Recognition.cs','gui\LocalOcr.cs','gui\TextEditor.cs','gui\ReviewText.cs','gui\AiClassic.cs','gui\AiExport.cs','gui\Studio.cs','gui\Project.cs','gui\LayerTools.cs','gui\Simplify.cs','gui\Idioma.cs','gui\Transformar.cs','gui\Mascot.cs','gui\Glyph.cs','gui\StudioMark.cs','gui\Brand.cs','gui\Inspector.cs','gui\UiKit.cs','gui\MainShell.cs','gui\Licenses.cs','gui\VectorCanvas.cs','gui\SvgPreview.cs','gui\Edits.cs','gui\PenGeometry.cs','gui\PenTool.cs','gui\Nodes.cs','gui\ColorEditor.cs','gui\HostHelpers.cs','gui\Learning.cs','gui\VectorKaiHost.cs')
+    $sources = @('gui\LayerModel.cs','gui\Recognition.cs','gui\LocalOcr.cs','gui\TextEditor.cs','gui\ReviewText.cs','gui\AiClassic.cs','gui\AiExport.cs','gui\Studio.cs','gui\Production.cs','gui\ProductionWindow.cs','gui\CutPlan.cs','gui\Centerline.cs','gui\Project.cs','gui\LayerTools.cs','gui\Simplify.cs','gui\Idioma.cs','gui\Transformar.cs','gui\Mascot.cs','gui\Glyph.cs','gui\StudioMark.cs','gui\Brand.cs','gui\Inspector.cs','gui\UiKit.cs','gui\MainShell.cs','gui\Licenses.cs','gui\VectorCanvas.cs','gui\SvgPreview.cs','gui\Edits.cs','gui\PenGeometry.cs','gui\PenTool.cs','gui\Nodes.cs','gui\ColorEditor.cs','gui\HostHelpers.cs','gui\Learning.cs','gui\VectorKaiHost.cs')
     $sources += Get-ChildItem -Path 'KaiEngire_for_vector\*.cs' | ForEach-Object FullName
     & $csc /target:winexe /out:target\release\VectorKai.exe @flags @sources
     if ($LASTEXITCODE -ne 0) { throw "No se pudo compilar la interfaz." }

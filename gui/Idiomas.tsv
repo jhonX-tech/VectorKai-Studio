@@ -391,3 +391,62 @@ Licencias	Licenses	许可证	ライセンス
 Avisos de terceros	Third-party notices	第三方声明	サードパーティの表記
 Puedes elegir MIT o Apache 2.0 para el código de VectorKai.	You can use the VectorKai code under either MIT or Apache 2.0.	你可以选择 MIT 或 Apache 2.0 许可证使用 VectorKai 代码。	VectorKai のコードには MIT または Apache 2.0 のいずれかを選べます。
 Cerrar ventana	Close window	关闭窗口	ウィンドウを閉じる
+Producción	Production	生产工具	制作ツール
+Lotes SVG	SVG batches	批量 SVG	SVG 一括処理
+Corte DXF	DXF cutting	DXF 切割	DXF カット
+Mi espacio	Workspace	工作区	ワークスペース
+Error de recuperación	Recovery error	恢复错误	復旧エラー
+Copia local	Local backup	本地备份	ローカル保存
+Termina la edición antes de continuar.	Finish editing before continuing.	请先完成编辑。	編集を完了してください。
+Ya existe el SVG	SVG already exists	SVG 已存在	SVG は既に存在します
+Se detendrá al terminar el archivo actual.	Stopping after this file.	当前文件完成后停止。	このファイルの完了後に停止します。
+Vectorizar por lotes	Batch vectorization	批量矢量化	一括ベクター化
+Usa los ajustes actuales del editor. Los archivos existentes se conservan.	Uses current editor settings. Existing files are preserved.	使用当前编辑器设置。保留现有文件。	現在の設定を使用し、既存ファイルは保持します。
+Imagen	Image	图像	画像
+Estado	Status	状态	状態
+Añadir imágenes	Add images	添加图像	画像を追加
+Carpeta de salida	Output folder	输出文件夹	出力フォルダー
+Vaciar lista	Clear list	清空列表	リストを消去
+Detener	Stop	停止	停止
+Convertir a SVG	Convert to SVG	转换为 SVG	SVG に変換
+Selecciona una carpeta de salida.	Select an output folder.	请选择输出文件夹。	出力フォルダーを選択してください。
+Listo	Done	完成	完了
+Omitidos	Skipped	跳过	スキップ
+Errores	Errors	错误	エラー
+Pendientes	Pending	等待中	待機中
+Preparar para corte	Prepare for cutting	切割准备	カットの準備
+Vista de contornos visibles. Las curvas se convierten en segmentos. El DXF no incluye rellenos ni grosor.	Visible outlines only. Curves become segments. DXF excludes fills and stroke widths.	仅可见轮廓。曲线转换为线段，不含填充和描边宽度。	表示中の輪郭のみ。曲線は線分に変換され、塗りと線幅は含まれません。
+Primero abre una imagen o un proyecto.	Open an image or project first.	请先打开图像或项目。	先に画像かプロジェクトを開いてください。
+Sin contornos visibles	No visible contours	没有可见轮廓	表示中の輪郭なし
+contornos	contours	轮廓	輪郭
+vértices	vertices	顶点	頂点
+Abiertos	Open paths	开放路径	開いたパス
+Duplicados	Duplicates	重复	重複
+Ancho del lienzo (mm)	Canvas width (mm)	画布宽度 (mm)	キャンバス幅 (mm)
+Omitir duplicados	Skip duplicates	跳过重复项	重複を除く
+Cerrar huecos ≤ 0,2 mm	Close gaps ≤ 0.2 mm	闭合间隙 ≤ 0.2 mm	隙間 ≤ 0.2 mm を閉じる
+Comprueba la escala antes de cortar.	Check scale before cutting.	切割前检查比例。	カット前に縮尺を確認してください。
+Exportar DXF	Export DXF	导出 DXF	DXF 書き出し
+Recupera el último estado de cada sesión y lleva tus ajustes de vectorización a otros proyectos.	Restore a session snapshot and reuse vectorization settings in other projects.	恢复会话快照并将矢量化设置用于其他项目。	作業を復元し、別のプロジェクトに設定を適用できます。
+Crear copia local cada minuto si hay cambios	Back up every minute when changes are pending	有变化时每分钟备份一次	変更がある場合は毎分バックアップ
+Recuperar VKP	Recover VKP	恢复 VKP	VKP を復元
+Perfiles	Profiles	配置文件	プロファイル
+Guardar perfil	Save profile	保存配置	設定を保存
+Aplicar perfil	Apply profile	应用配置	設定を適用
+Atajo de producción	Production shortcut	生产快捷键	制作ツールのショートカット
+Color PNG	PNG colors	PNG 颜色	PNG 色分解
+Separar por color	Separate by color	按颜色分离	色別に分ける
+Crea un ZIP de PNG transparentes al tamaño original, uno por color RGB visible.	Create a ZIP of original-size transparent PNGs, one per visible RGB color.	按可见 RGB 颜色导出原始尺寸透明 PNG 压缩包。	表示中の RGB 色ごとに元サイズの透過 PNG を ZIP に保存します。
+Se conservan los solapamientos. Los degradados se agrupan en un PNG aparte.	Overlaps are preserved. Gradients share a separate PNG.	保留重叠部分。渐变集中在单独的 PNG 中。	重なりを保持し、グラデーションは別の PNG にまとめます。
+Exportar ZIP	Export ZIP	导出 ZIP	ZIP 書き出し
+Usa entre 1 y 32 grupos de color visibles.	Use 1 to 32 visible color groups.	请使用 1 到 32 个可见颜色组。	表示色のグループ数は 1～32 にしてください。
+Arrastra imágenes aquí	Drop images here	将图像拖至此处	画像をここにドロップ
+Línea central	Centerline	中心线	中心線
+Convierte trazos en rutas sin relleno. Usa la imagen original y conserva el vector actual en Versiones.	Turn strokes into unfilled paths from the original image. Keeps the current vector in Versions.	从原始图像提取无填充路径，并保留当前矢量版本。	元画像の線を塗りなしのパスに変換し、現在のベクターを履歴に残します。
+Usa una imagen de hasta 12 MP y 16000 px por lado.	Use up to 12 MP and 16000 px per side.	最多 1200 万像素，单边不超过 16000 像素。	最大 12 MP、各辺 16000 px まで。
+Umbral de tinta	Ink threshold	墨色阈值	インクのしきい値
+Invertir tinta	Invert ink	反转墨色	インクを反転
+Ver original	Show original	显示原图	元画像を表示
+Calcular eje	Trace centerline	计算中心线	中心線を抽出
+Crear versión	Create version	创建版本	バージョンを作成
+Ajusta el umbral y pulsa Calcular eje.	Adjust the threshold and select Trace centerline.	设置阈值后，点击计算中心线。	しきい値を調整し、中心線を抽出してください。

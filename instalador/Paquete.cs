@@ -10,18 +10,18 @@ using System.Windows.Forms;
 using Microsoft.Win32;
 
 [assembly:AssemblyTitle("Asistente de VectorKai Studio")]
-[assembly:AssemblyProduct("VectorKai Studio Beta 0.4.2")]
+[assembly:AssemblyProduct("VectorKai Studio Beta 0.5.2")]
 [assembly:AssemblyCompany("jhonX-tech")]
-[assembly:AssemblyVersion("0.4.2.0")]
-[assembly:AssemblyFileVersion("0.4.2.0")]
+[assembly:AssemblyVersion("0.5.2.0")]
+[assembly:AssemblyFileVersion("0.5.2.0")]
 
 namespace VectorKai.Ui
 {
     internal sealed class Paquete
     {
-        // Nombre estable de la carpeta y de los accesos para los parches 0.4.x.
-        public const string Nombre="VectorKai Studio Beta 0.4";
-        const string Registro=@"Software\Microsoft\Windows\CurrentVersion\Uninstall\VectorKaiStudioBeta04";
+        // Nombre estable de la carpeta y de los accesos para los parches 0.5.x.
+        public const string Nombre="VectorKai Studio Beta 0.5";
+        const string Registro=@"Software\Microsoft\Windows\CurrentVersion\Uninstall\VectorKaiStudioBeta05";
         const string Quitar="Desinstalar.exe";
         public readonly string Carpeta;
         public string Programa { get {return Path.Combine(Carpeta,"VectorKai.exe");} }
@@ -72,7 +72,7 @@ namespace VectorKai.Ui
         void Registrar(){
             using(var key=Registry.CurrentUser.CreateSubKey(Registro)){
                 key.SetValue("DisplayName",Nombre);
-                key.SetValue("DisplayVersion","0.4.2");
+                key.SetValue("DisplayVersion","0.5.2");
                 key.SetValue("Publisher",StudioMark.Name);
                 key.SetValue("InstallLocation",Carpeta);
                 key.SetValue("DisplayIcon","\""+Programa+"\",0");
@@ -86,7 +86,7 @@ namespace VectorKai.Ui
             var nuevos=new List<string>();
             bool registro=false;
             if(!prueba)using(var k=Registry.CurrentUser.OpenSubKey(Registro)){
-                if(k!=null)throw new IOException("La beta 0.4 ya está instalada. Para reinstalarla, quítala desde Aplicaciones instaladas.");
+                if(k!=null)throw new IOException("La beta 0.5 ya está instalada. Para reinstalarla, quítala desde Aplicaciones instaladas.");
             }
             using(var zip=Archivos()){
                 var nombres=zip.Entries.Select(e=>e.FullName).Concat(new[]{Quitar}).ToArray();

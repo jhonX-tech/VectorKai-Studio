@@ -132,7 +132,7 @@ namespace VectorKai.Ui
             if(!saved)MessageBox.Show(this,Idioma.T("No se pudo guardar el idioma."),"VectorKai");
         }
         internal void UpdateLanguage(){
-            _language.Text=Idioma.Names[Idioma.Index];
+            _language.Text=Idioma.Names[Idioma.Index];PlaceProduction();
             for(int i=0;i<_languages.Length;i++){
                 _languages[i].Checked=i==Idioma.Index;
                 ((ToolStripMenuItem)_languageMenu.Items[i]).Checked=i==Idioma.Index;

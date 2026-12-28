@@ -70,11 +70,16 @@ pub fn fit_segment_f64(fpts: &[PointF64], is_ring: bool, opts: FitOptions) -> Fi
         }
         FitMode::Spline => {
             let corner = opts.corner_threshold_deg.max(92.0);
-            let mut keep = simplification_mask(fpts, (adaptive_eps * 0.72).max(0.0));
+            let mut keep =
+                simplification_mask(fpts, (adaptive_eps * 0.72).max(0.0), opts.epsilon >= 0.75);
             if opts.smooth_iterations > 0 && adaptive_eps > 0.0 {
                 restore_bends(fpts, &mut keep, is_ring, corner);
             }
-            let mut pts = selected_points(fpts, keep);
+            let mut pts = if opts.epsilon >= 0.75 && fpts.len() >= 33 {
+                align_lines(fpts, &keep, is_ring)
+            } else {
+                selected_points(fpts, keep)
+            };
             if pts.len() <= 2 {
                 return FittedGeom::Polyline(pts);
             }
@@ -97,10 +102,10 @@ pub fn fit_segment_f64(fpts: &[PointF64], is_ring: bool, opts: FitOptions) -> Fi
 
 /// Simplificación Douglas-Peucker manteniendo extremos exactamente fijos.
 fn douglas_peucker(pts: &[PointF64], eps: f64) -> Vec<PointF64> {
-    selected_points(pts, simplification_mask(pts, eps))
+    selected_points(pts, simplification_mask(pts, eps, false))
 }
 
-fn simplification_mask(pts: &[PointF64], eps: f64) -> Vec<bool> {
+fn simplification_mask(pts: &[PointF64], eps: f64, recognize_lines: bool) -> Vec<bool> {
     if pts.len() <= 2 || eps <= 0.0 {
         return vec![true; pts.len()];
     }
@@ -125,6 +130,17 @@ fn simplification_mask(pts: &[PointF64], eps: f64) -> Vec<bool> {
                 max_i = i;
             }
         }
+        // Clasifica exclusivamente la primera pasada spline. Mantiene el presupuesto
+        // de detalle en trazos cortos y deja curvas ambiguas al ajuste original.
+        if recognize_lines
+            && end - start >= 32
+            && max_d > eps_sq
+            && max_d <= (eps * (1.4 / 0.72)).min(1.35).powi(2)
+            && crate::line_features::features(&pts[start..=end])
+                .is_some_and(|x| crate::line_model::straight(&x))
+        {
+            continue;
+        }
         if max_d > eps_sq {
             keep[max_i] = true;
             stack.push((start, max_i));
@@ -133,6 +149,74 @@ fn simplification_mask(pts: &[PointF64], eps: f64) -> Vec<bool> {
     }
 
     keep
+}
+
+// La cuerda entre dos píxeles de borde puede quedar sesgada hacia un lado.
+// Ajuste ortogonal acotado de los extremos internos. Las uniones entre regiones
+// permanecen fijas y el cierre de un anillo se actualiza en ambos extremos.
+fn align_lines(raw: &[PointF64], keep: &[bool], ring: bool) -> Vec<PointF64> {
+    let ids: Vec<_> = keep
+        .iter()
+        .enumerate()
+        .filter_map(|(i, k)| k.then_some(i))
+        .collect();
+    let mut out: Vec<_> = ids.iter().map(|&i| raw[i]).collect();
+    let last = out.len() - 1;
+    if last < 2 {
+        return out;
+    }
+    let closed = ring && out[0] == out[last];
+    let mut shift = vec![(0., 0., 0u8); out.len()];
+    for (j, pair) in ids.windows(2).enumerate() {
+        if pair[1] - pair[0] < 32 {
+            continue;
+        }
+        let pts = &raw[pair[0]..=pair[1]];
+        let Some(x) = crate::line_features::features(pts) else {
+            continue;
+        };
+        if x[0] < 0.54 || !crate::line_model::straight(&x) {
+            continue;
+        }
+        let a = pts[0];
+        let b = pts[pts.len() - 1];
+        let dx = (b.x - a.x) / x[6];
+        let dy = (b.y - a.y) / x[6];
+        let (mut sx, mut sy, mut xx, mut xy) = (0., 0., 0., 0.);
+        for p in pts {
+            let along = ((p.x - a.x) * dx + (p.y - a.y) * dy) / x[6] - 0.5;
+            let d = (p.y - a.y) * dx - (p.x - a.x) * dy;
+            sx += along;
+            sy += d;
+            xx += along * along;
+            xy += along * d;
+        }
+        let n = pts.len() as f64;
+        let slope = (xy - sx * sy / n) / (xx - sx * sx / n);
+        let base = (sy - slope * sx) / n;
+        for (mut k, offset) in [(j, base - 0.5 * slope), (j + 1, base + 0.5 * slope)] {
+            if !closed && (k == 0 || k == last) {
+                continue;
+            }
+            if k == last {
+                k = 0;
+            }
+            let delta = offset.clamp(-0.75, 0.75);
+            shift[k].0 -= dy * delta;
+            shift[k].1 += dx * delta;
+            shift[k].2 += 1;
+        }
+    }
+    for (p, (dx, dy, count)) in out.iter_mut().zip(shift) {
+        if count > 0 {
+            p.x += dx / f64::from(count);
+            p.y += dy / f64::from(count);
+        }
+    }
+    if closed {
+        out[last] = out[0];
+    }
+    out
 }
 
 fn selected_points(pts: &[PointF64], keep: Vec<bool>) -> Vec<PointF64> {
@@ -343,6 +427,49 @@ fn bounded_beziers(pts: &[PointF64], is_ring: bool, corner_deg: f64) -> Vec<[Poi
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn learned_staircase_is_compact_and_endpoints_stay_pinned() {
+        let mut recognized = 0;
+        for slope in [0.127_f64, 0.261, 0.377, 0.549, 0.711, 0.839] {
+            let mut p = Vec::new();
+            let mut prev = 0.;
+            for i in 0..=180 {
+                let x = i as f64;
+                let y = (x * slope + 0.22).round();
+                if y != prev {
+                    p.push(PointF64::new(x, prev));
+                }
+                p.push(PointF64::new(x, y));
+                prev = y;
+            }
+            if let FittedGeom::Polyline(out) = fit_segment_f64(&p, false, FitOptions::default()) {
+                assert_eq!(out[0], p[0]);
+                assert_eq!(out.last(), p.last());
+                if out.len() == 2 {
+                    recognized += 1;
+                }
+            }
+        }
+        assert!(recognized >= 3, "recognized {recognized}");
+    }
+
+    #[test]
+    fn line_model_does_not_flatten_arch_or_backtrack() {
+        let mut points: Vec<_> = (0..=128)
+            .map(|i| {
+                let x = i as f64;
+                PointF64::new(x, (x / 128. * std::f64::consts::PI).sin() * 3.)
+            })
+            .collect();
+        assert!(crate::line_features::features(&points).is_none());
+        assert!(matches!(
+            fit_segment_f64(&points, false, FitOptions::default()),
+            FittedGeom::Beziers(_)
+        ));
+        points[50].x = 42.;
+        assert!(crate::line_features::features(&points).is_none());
+    }
 
     // Dos lados de la misma inclinación, con y sin transición parabólica.
     fn peak(rounded: bool) -> Vec<PointF64> {

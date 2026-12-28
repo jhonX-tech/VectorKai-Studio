@@ -60,13 +60,7 @@ namespace VectorKai.Ui
                     }
                     for(int i=0;i<versions.Count;i++){
                         var r=versions[i];
-                        var child=new XElement("round",new XAttribute("summary",r.Summary??""),
-                            new XAttribute("ai",r.Ai),new XAttribute("auto",r.Automatic),new XAttribute("editable",r.Editable),
-                            new XAttribute("preset",r.Preset),new XAttribute("layout",r.Layout),new XAttribute("fit",r.Fit),
-                            new XAttribute("scheme",r.Scheme),new XAttribute("background",r.Background),new XAttribute("palette",r.Palette),
-                            new XAttribute("colors",r.Colors),new XAttribute("threshold",r.Threshold),new XAttribute("speckle",r.Speckle),
-                            new XAttribute("epsilon",r.Epsilon),new XAttribute("smooth",r.Smooth),new XAttribute("precision",r.Precision),
-                            new XAttribute("levels",r.Levels),new XAttribute("binary",r.Binary));
+                        var child=Settings(r);
                         foreach(var id in r.Hidden)child.Add(new XElement("hide",new XAttribute("id",id)));
                         Parse(child);
                         xml.Add(child);
@@ -90,7 +84,16 @@ namespace VectorKai.Ui
             double value=(double)e.Attribute(key);
             Require(value>=min && value<=max);return value;
         }
-        static RoundState Parse(XElement e){
+        internal static XElement Settings(RoundState r){
+            return new XElement("round",new XAttribute("summary",r.Summary??""),
+                            new XAttribute("ai",r.Ai),new XAttribute("auto",r.Automatic),new XAttribute("editable",r.Editable),
+                            new XAttribute("preset",r.Preset),new XAttribute("layout",r.Layout),new XAttribute("fit",r.Fit),
+                            new XAttribute("scheme",r.Scheme),new XAttribute("background",r.Background),new XAttribute("palette",r.Palette),
+                            new XAttribute("colors",r.Colors),new XAttribute("threshold",r.Threshold),new XAttribute("speckle",r.Speckle),
+                            new XAttribute("epsilon",r.Epsilon),new XAttribute("smooth",r.Smooth),new XAttribute("precision",r.Precision),
+                            new XAttribute("levels",r.Levels),new XAttribute("binary",r.Binary));
+        }
+        internal static RoundState Parse(XElement e){
             var r=new RoundState{
                 Ai=(bool)e.Attribute("ai"),Automatic=(bool)e.Attribute("auto"),Editable=(bool)e.Attribute("editable"),
                 Preset=Int(e,"preset",4),Layout=Int(e,"layout",1),Fit=Int(e,"fit",2),Scheme=Int(e,"scheme",2),

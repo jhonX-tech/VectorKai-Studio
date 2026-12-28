@@ -232,7 +232,7 @@ namespace VectorKai.Ui
             using(var dots=new SolidBrush(Color.FromArgb(23,23,24)))
                 for(int x=cut+9;x<Width;x+=20)for(int y=10;y<Height;y+=20)g.FillRectangle(dots,x,y,1,1);
             int logoW=Math.Min(182,Math.Min(h/3,w/2));
-            Gfx.Text(g,"STUDIO    /    BETA  0.4.2",Theme.Caption,new Rectangle(left,At(0)-11,w,18),Theme.AccentHover,TextFormatFlags.SingleLine);
+            Gfx.Text(g,"STUDIO    /    BETA  0.5.2",Theme.Caption,new Rectangle(left,At(0)-11,w,18),Theme.AccentHover,TextFormatFlags.SingleLine);
             int logoH=logoW*224/643;
             string credit=Idioma.T("Creado por");
             int creditWidth=TextRenderer.MeasureText(credit,Theme.Title).Width;

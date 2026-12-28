@@ -3,6 +3,28 @@ use std::fs;
 use std::process::Command;
 
 #[test]
+fn implicit_destination_preserves_existing_artwork() {
+    let dir = std::env::temp_dir().join(format!("Kai SVG {}", std::process::id()));
+    fs::create_dir(&dir).unwrap();
+    let image = dir.join("diseño.png");
+    let svg = image.with_extension("svg");
+    RgbImage::new(32, 32).save(&image).unwrap();
+    let convert = || {
+        Command::new(env!("CARGO_BIN_EXE_vectorkai-cli"))
+            .arg(&image)
+            .output()
+            .unwrap()
+    };
+    assert!(convert().status.success());
+    fs::write(&svg, "edición manual").unwrap();
+    assert!(!convert().status.success());
+    assert_eq!(fs::read_to_string(&svg).unwrap(), "edición manual");
+    fs::remove_file(image).unwrap();
+    fs::remove_file(svg).unwrap();
+    fs::remove_dir(dir).unwrap();
+}
+
+#[test]
 fn local_formats_round_trip_with_unicode_and_spaces() {
     let path = std::env::temp_dir().join(format!("VectorKai prueba ñ {}", std::process::id()));
     fs::create_dir(&path).unwrap();

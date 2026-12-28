@@ -106,7 +106,7 @@ namespace VectorKai.Ui
             using(var line=new Pen(Borde))g.DrawLine(line,304,398,808,398);
             Mascot.Draw(g,346,31,40);
             Etiqueta(g,"VectorKai Studio",395,35,218,42,22,Color.White,true);
-            Etiqueta(g,"BETA  0.4.2",684,41,100,22,14,Naranja,true);
+            Etiqueta(g,"BETA  0.5.2",684,41,100,22,14,Naranja,true);
             for(int i=0;i<3;i++)using(var b=new SolidBrush(i<=Math.Min(pagina,2)?Naranja:Borde))
                 g.FillRectangle(b,348+i*143,89,136,3);
             string[] titulos={"Instala VectorKai","Opciones de instalación","Instalando VectorKai","Todo listo"};

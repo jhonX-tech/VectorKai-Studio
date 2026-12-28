@@ -13,6 +13,8 @@ namespace VectorKai.Ui
         ToolStripMenuItem _saveProject,_optimize;
         internal event Action OpenProjectRequested,SaveProjectRequested,OptimizeRequested;
         void ProjectMenu(ToolStripMenuItem file){
+            StudioTools=new ToolStripMenuItem("Producción",null,delegate{OpenProduction();},Keys.Control|Keys.Shift|Keys.B);
+            file.DropDownItems.Add(StudioTools);
             _saveProject=new ToolStripMenuItem("Guardar proyecto…",null,delegate{RequestProjectSave();},Keys.Control|Keys.Shift|Keys.S);
             _optimize=new ToolStripMenuItem("Optimizar nodos…",null,delegate{if(OptimizeRequested!=null)OptimizeRequested();});
             file.DropDownItems.Add(new ToolStripMenuItem("Abrir proyecto…",null,delegate{if(OpenProjectRequested!=null)OpenProjectRequested();},Keys.Control|Keys.Shift|Keys.O));
@@ -106,7 +108,7 @@ namespace VectorKai.Ui
         }
         internal void OpenProject(string path){
             using(var file=ProjectFile.Read(path,_sessionTempDir)){
-                InvalidateJob();
+                _backupFile=null;InvalidateJob();
                 Shell.ShowCanvas(_workspace);_shown=true;
                 Shell.ClearRounds();
                 foreach(var t in _rounds)DeleteTemp(t);

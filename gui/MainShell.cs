@@ -82,7 +82,7 @@ namespace VectorKai.Ui
         private bool _home=true, _comfy;
         private CollapsibleSection _comfyLink;
         public bool Home {get{return _home;}}
-        public const string Release="Studio Beta 0.4.2";
+        public const string Release="Studio Beta 0.5.2";
         private FlatButton _run;
         private Panel _canvasHost;
         private Label _serverStatus, _detailsLabel, _workflowHelp;
@@ -158,6 +158,7 @@ namespace VectorKai.Ui
             _save.Visible=!_home;
             _language.Visible=_home;
             _language.Left=_language.Parent.Width-(_workspace==null?160:322);
+            PlaceProduction();
             _closeImage.Enabled=_workspace!=null;
             _history.Visible=!_home;
             _open.Visible=!_home || _workspace!=null;
@@ -286,6 +287,7 @@ namespace VectorKai.Ui
             _save.Menu.Items.Add("Guardar SVG…", null, (s, e) => Raise(SaveSvgRequested));
             _save.Menu.Items.Add("Exportar a Illustrator (.ai)…",null,delegate{Export("ai");});
             _save.Menu.Items.Add("Exportar AI 7 clásico…",null,delegate{Export("ai7");});
+            _save.Menu.Items.Add("Producción",null,delegate{OpenProduction();});
             _save.Menu.Items.Add("Copiar SVG", null, (s, e) => Export("copy"));
             _save.Menu.Items.Add("Exportar vista en PNG…", null, (s, e) => Export("png"));
             _save.Menu.Items.Add("Exportar PNG a 2×…",null,delegate{Export("png2");});
@@ -296,9 +298,12 @@ namespace VectorKai.Ui
             _projectButton.Click+=delegate{RequestProjectSave();};
             AiButton=new FlatButton("Exportar AI",false){IconName="nib",Size=new Size(134,42),Top=15,AccessibleName="Exportar a Illustrator (.ai)…"};
             AiButton.Click+=delegate{Export("ai");};
-            bar.Controls.AddRange(new Control[]{logo,menu,open,_history,_save,_language,_projectButton,AiButton});
+            _production=new FlatButton("Producción",false){Size=new Size(158,42),Top=15,IconName="duplicate"};
+            _production.Click+=delegate{OpenProduction();};
+            bar.Controls.AddRange(new Control[]{_production,logo,menu,open,_history,_save,_language,_projectButton,AiButton});
             bar.Resize+=delegate {
                 _language.Left=bar.Width-(_workspace==null?160:322);
+                PlaceProduction();
                 int pad=bar.Width<1100?12:24;
                 _save.Location=new Point(bar.Width-pad-_save.Width,15);
                 _history.Width=bar.Width<1000?113:139;
@@ -341,7 +346,7 @@ namespace VectorKai.Ui
             help.DropDownItems.Add("Cómo usar VectorKai", null, (s,e)=> MessageBox.Show(this,
                 Idioma.T(Idioma.Guide)+"\n\nVectorKai "+Release+"   ·   "+Idioma.T("Creado por")+" jhonX-tech","VectorKai"));
             help.DropDownItems.Add("Motor gráfico",null,delegate{
-                MessageBox.Show(this,KaiEngire_for_vector.EngineInfo.Name+"   ·   "+KaiEngire_for_vector.EngineInfo.Version+
+                MessageBox.Show(this,KaiEngire_for_vector.EngineInfo.Name+"   ·   "+KaiEngire_for_vector.EngineInfo.Version+"   ·   CLI 0.14.0"+
                     "\n\n"+Idioma.T("Dibujo local de curvas, degradados y capas. Selección espacial y exportación PNG.")+
                     "\n\nVectorKai "+Release+"   ·   jhonX-tech",Idioma.T("Motor gráfico"));
             });

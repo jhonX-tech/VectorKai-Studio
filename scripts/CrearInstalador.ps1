@@ -3,17 +3,17 @@ param([switch]$Probar)
 $ErrorActionPreference='Stop'
 Push-Location (Split-Path -Parent $PSScriptRoot)
 try {
-    $out=(New-Item -ItemType Directory -Path 'target\distribucion042' -Force).FullName
+    $out=(New-Item -ItemType Directory -Path 'target\distribucion052' -Force).FullName
     $qa=(New-Item -ItemType Directory -Path 'target\qa' -Force).FullName
     $csc=Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
-    $zip=Join-Path $out 'VectorKai-0.4.2-portatil-x64.zip'
-    $exe=Join-Path $out 'VectorKai-0.4.2-Setup-x64.exe'
+    $zip=Join-Path $out 'VectorKai-0.5.2-portatil-x64.zip'
+    $exe=Join-Path $out 'VectorKai-0.5.2-Setup-x64.exe'
     $files=@('VectorKai.exe','vectorkai-cli.exe','VectorKai.bat','assets/vectorkai.ico','assets/vectorkai_icon.png',
         'pruebas/Geometria.png','pruebas/Diseno.png','pruebas/Degradados.png',
         'scripts/CapasIllustrator.jsx','scripts/vectorkai_ai.py','workflows/vectorkai_ai_preprocess.json',
         'workflows/vectorkai_ai_upscale_model.json','instalador/LEEME.txt',
         'LICENSE-MIT','LICENSE-APACHE','THIRD-PARTY-NOTICES.txt')
-    if((Get-Item VectorKai.exe).VersionInfo.FileVersion -ne '0.4.2.0'){throw 'Primero ejecuta Compilar.ps1.'}
+    if((Get-Item VectorKai.exe).VersionInfo.FileVersion -ne '0.5.2.0'){throw 'Primero ejecuta Compilar.ps1.'}
     Add-Type -AssemblyName System.IO.Compression
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     $stream=[IO.File]::Open($zip,'Create','Write')

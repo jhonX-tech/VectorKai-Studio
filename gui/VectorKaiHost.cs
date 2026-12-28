@@ -14,9 +14,9 @@ using System.Windows.Forms;
 [assembly: AssemblyDescription("Vectorización local de imágenes a SVG editable")]
 [assembly: AssemblyProduct("VectorKai Studio")]
 [assembly: AssemblyCompany("jhonX-tech")]
-[assembly: AssemblyVersion("0.4.2.0")]
-[assembly: AssemblyFileVersion("0.4.2.0")]
-[assembly: AssemblyInformationalVersion("0.4.2-beta")]
+[assembly: AssemblyVersion("0.5.2.0")]
+[assembly: AssemblyFileVersion("0.5.2.0")]
+[assembly: AssemblyInformationalVersion("0.5.2-beta")]
 
 namespace VectorKai.Ui
 {
@@ -107,6 +107,7 @@ namespace VectorKai.Ui
             BuildWorkspace();
             _aiConfig=Path.Combine(local,"ai-converter.txt");
             BindStudio();
+            BindProduction(local,memoryFolder==null);
             Shell.Layers.Review.Click+=delegate{ReviewText();};
             Shell.Layers.EditLetters.Click+=delegate{EditText();};
             _canvas.TextRequested+=EditText;
@@ -158,7 +159,7 @@ namespace VectorKai.Ui
                 Idioma.T("Quitar imagen"),MessageBoxButtons.YesNo,MessageBoxIcon.Question,MessageBoxDefaultButton.Button2)!=DialogResult.Yes)return;
             InvalidateJob();
             Shell.Welcome.Forget(_projectPath??_currentInputPath);
-            _projectPath=null;ForgetSource();
+            _backupFile=null;_projectPath=null;ForgetSource();
             _lastScan=null;
             _currentInputPath=null;_sketchPath=null;_shown=false;
             _file.Text="";_tip.SetToolTip(_file,"");
@@ -191,6 +192,7 @@ namespace VectorKai.Ui
             };
             Shell.EditKey=delegate(Keys key){
                 if(_ready==null || !_canvas.CanEdit)return false;
+                if(_canvas.AdjustComparison(key))return true;
                 if(_canvas.PenKey(key) || _canvas.MoveKey(key))return true;
                 if(key==(Keys.Control|Keys.Z))_canvas.Undo(false);
                 else if(key==(Keys.Control|Keys.Y) || key==(Keys.Control|Keys.Shift|Keys.Z))_canvas.Undo(true);
@@ -290,7 +292,7 @@ namespace VectorKai.Ui
                 OpenProjectDialog(path);return;
             }
             if(!CanReplace())return;
-            _projectPath=null;ForgetSource();
+            _backupFile=null;_projectPath=null;ForgetSource();
             Shell.ShowCanvas(_workspace);_shown=true;
             _file.Text=Path.GetFileName(path);
             _tip.SetToolTip(_file,path);
@@ -335,7 +337,7 @@ namespace VectorKai.Ui
         {
             if(_rounds.Contains(r.SvgPath)) { _status.Text="Esta versión ya está en el historial. Cambia un ajuste para crear otra."; return; }
             if(_projectPath!=null)r.PendingVersion=true;
-            string name=r.Ai ? "ComfyUI" : (r.Automatic ? "Auto · " : "")+new[]{"Logotipo","Póster","Fotografía","Píxel art","Blanco y negro"}[r.Preset];
+            string name=r.Summary!=null && r.Summary.StartsWith(Idioma.T("Línea central"),StringComparison.Ordinal)?Idioma.T("Línea central"):r.Ai ? "ComfyUI" : (r.Automatic ? "Auto · " : "")+new[]{"Logotipo","Póster","Fotografía","Píxel art","Blanco y negro"}[r.Preset];
             Shell.AddRound("Versión "+(++_counter)+" · "+name, r.Summary,r);
             _rounds.Enqueue(r.SvgPath);
             if(_rounds.Count>12) DeleteTemp(_rounds.Dequeue());
@@ -566,20 +568,34 @@ namespace VectorKai.Ui
                     if(string.Equals(Path.GetFullPath(dlg.FileName),_currentInputPath,StringComparison.OrdinalIgnoreCase) || string.Equals(Path.GetFullPath(dlg.FileName),_projectPath,StringComparison.OrdinalIgnoreCase))
                         throw new IOException("Elige otro nombre para conservar la imagen original.");
                     if(twice){
-                        _canvas.Vector.ExportPng(dlg.FileName,2);
+                        PublishExport(dlg.FileName,".png",tmp=>_canvas.Vector.ExportPng(tmp,2));
                         _status.Text="Guardado en "+Path.GetFileName(dlg.FileName);
                     }else SaveResult(r,dlg.FileName,png);
                 }
             } catch(Exception ex) { MessageBox.Show(Shell,Idioma.Display(ex.Message),Idioma.T("No se pudo guardar")); }
+        }
+        internal static void PublishExport(string path,string ext,Action<string> write)
+        {
+            if(!string.Equals(Path.GetExtension(path),ext,StringComparison.OrdinalIgnoreCase))
+                throw new InvalidDataException("*"+ext);
+            string tmp=Path.Combine(Path.GetDirectoryName(Path.GetFullPath(path)), ".vk-"+Guid.NewGuid().ToString("N")+ext);
+            try {
+                write(tmp);
+                if(new FileInfo(tmp).Length==0)throw new InvalidDataException("*"+ext);
+                if(File.Exists(path)) File.Replace(tmp,path,null);
+                else File.Move(tmp,path);
+            } finally { DeleteTemp(tmp); }
         }
         private void SaveResult(RoundState r,string path,bool png)
         {
             if(!ReferenceEquals(r,_ready)) throw new InvalidOperationException("La versión cambió. Vuelve a guardar.");
             if(r.Hidden.Count>0 && r.Hidden.Count==_canvas.Vector.Layers.Count)
                 throw new InvalidOperationException("Muestra al menos una capa antes de guardar.");
-            if(png)_canvas.Vector.ExportPng(path);
-            else if(r.Hidden.Count==0 && !_canvas.Vector.Edited)File.Copy(r.SvgPath,path,true);
-            else File.WriteAllText(path,_canvas.Vector.VisibleSvg(r.SvgPath),new UTF8Encoding(false));
+            PublishExport(path,png?".png":".svg",tmp=>{
+                if(png)_canvas.Vector.ExportPng(tmp);
+                else if(r.Hidden.Count==0 && !_canvas.Vector.Edited)File.Copy(r.SvgPath,tmp);
+                else File.WriteAllText(tmp,_canvas.Vector.VisibleSvg(r.SvgPath),new UTF8Encoding(false));
+            });
             if(!png && r.Hidden.Count==0 && _projectPath==null)r.LastSaved=r.Latest;
             _status.Text="Guardado en "+Path.GetFileName(path);
             Remember(r,true);

@@ -1,3 +1,4 @@
+mod centerline;
 mod preferences;
 use std::env;
 use std::fs;
@@ -24,6 +25,8 @@ Opciones:
   --layers <color|shape|flat>                 Organización en capas SVG (por defecto: color)
   --colors <auto|N>                           Paleta automática o límite (0 = sin cuantizar)
   --binary-threshold <0..255>                 Corte de luminancia del modo binario
+  --centerline                                Eje de trazos, salida SVG sin relleno
+  --invert-ink                                Líneas claras sobre fondo oscuro con --centerline
   --editable                                  Objetos independientes y degradados para edición
   --remove-background                         Quitar fondo uniforme conectado al borde
   --threshold <0.005..0.30>                    Umbral OKLab lineal
@@ -33,6 +36,8 @@ Opciones:
   --precision <N>                             Decimales en SVG
   -h, --help                                  Mostrar esta ayuda
 
+Sin destino explícito se conserva cualquier SVG existente.
+Indicar una ruta de salida explícita permite reemplazar ese archivo.
 Tip: también podés arrastrar y soltar una imagen directamente sobre VectorKai.exe.
 "#,
         env!("CARGO_PKG_VERSION")
@@ -66,6 +71,8 @@ fn run() -> Result<(), String> {
     let mut smooth_override: Option<usize> = None;
     let mut precision_override: Option<usize> = None;
 
+    let mut center = false;
+    let mut invert = false;
     let mut binary_threshold: Option<u8> = None;
     let mut auto_palette = false;
     let mut editable = false;
@@ -161,6 +168,8 @@ fn run() -> Result<(), String> {
                         .map_err(|_| "Se espera un umbral entre 0 y 255")?,
                 );
             }
+            "--centerline" => center = true,
+            "--invert-ink" => invert = true,
             "--editable" => editable = true,
             "--remove-background" => {
                 remove_background = true;
@@ -232,7 +241,17 @@ fn run() -> Result<(), String> {
     }
 
     let input_path = input.ok_or("Debés indicar una imagen de entrada.")?;
+    if invert && !center {
+        return Err("--invert-ink requiere --centerline".into());
+    }
+    let implicit = output.is_none();
     let output_path = output.unwrap_or_else(|| default_output_path(&input_path));
+    if implicit && output_path.exists() {
+        return Err(format!(
+            "Ya existe '{}'. Elige otra salida.",
+            output_path.display()
+        ));
+    }
 
     if output_path
         .extension()
@@ -331,6 +350,17 @@ fn run() -> Result<(), String> {
     let (w, h) = rgba.dimensions();
     let img = ColorImage::from_rgba(w, h, rgba.into_raw()).map_err(|e| e.to_string())?;
 
+    if center {
+        let data = centerline::svg(&img, binary_threshold.unwrap_or(128), invert)?;
+        use std::io::Write;
+        let mut output = fs::File::create_new(&output_path)
+            .map_err(|e| format!("Elige otro destino SVG: {e}"))?;
+        output
+            .write_all(data.as_bytes())
+            .map_err(|e| e.to_string())?;
+        println!("Centerline | {}", data.matches("<path ").count());
+        return Ok(());
+    }
     let mut detected = None;
     let mut example = None;
     let mut learned = None;
@@ -378,8 +408,13 @@ fn run() -> Result<(), String> {
 
         (svg, layers, shapes_count, removed, None)
     };
-    fs::write(&output_path, &svg)
-        .map_err(|e| format!("No se pudo guardar '{}': {}", output_path.display(), e))?;
+    let saved = if implicit {
+        use std::io::Write;
+        fs::File::create_new(&output_path).and_then(|mut file| file.write_all(svg.as_bytes()))
+    } else {
+        fs::write(&output_path, &svg)
+    };
+    saved.map_err(|e| format!("No se pudo guardar '{}': {}", output_path.display(), e))?;
 
     let elapsed_ms = t0.elapsed().as_millis();
     let layout_name = match cfg.layout {

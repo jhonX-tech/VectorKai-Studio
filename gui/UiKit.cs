@@ -16,10 +16,10 @@ namespace VectorKai.Ui
         public static readonly Color Bg = Color.FromArgb(17, 18, 20);
         public static readonly Color Panel = Color.FromArgb(24, 25, 27);
         public static readonly Color Panel2 = Color.FromArgb(34, 35, 37);
-        public static readonly Color Border = Color.FromArgb(49, 50, 54);
+        public static readonly Color Border = Color.FromArgb(66, 68, 74);
         public static readonly Color Text = Color.FromArgb(246, 246, 246);
         public static readonly Color Muted = Color.FromArgb(177, 178, 186);
-        public static readonly Color Dim = Color.FromArgb(143, 144, 151);
+        public static readonly Color Dim = Color.FromArgb(165, 167, 176);
         public static readonly Color Accent = Color.FromArgb(253, 119, 27);
         public static readonly Color AccentHover = Color.FromArgb(255, 140, 62);
         public static readonly Color Selected = Color.FromArgb(50, 51, 55);

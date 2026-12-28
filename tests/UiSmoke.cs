@@ -441,6 +441,60 @@ internal static class UiSmoke
         Run(canvas,"OnMouseDown",new MouseEventArgs(MouseButtons.Left,clicks,p.X,p.Y,0));
         Run(canvas,"OnMouseUp",new MouseEventArgs(MouseButtons.Left,clicks,p.X,p.Y,0));
     }
+    static void TestProduction(VectorKaiController c,SvgPreview svg){
+        int oldMode=c.Shell.Views.SelectedIndex;
+        c.Shell.Views.SelectedIndex=1;
+        var view=Field<VectorCanvas>(c,"_canvas");
+        Check(view.AdjustComparison(Keys.Alt|Keys.Right) && Field<float>(view,"_split")>.5f,"Mover comparación");
+        Check(view.AdjustComparison(Keys.Alt|Keys.Home) && Field<float>(view,"_split")==.5f,"Centrar comparación");
+        c.Shell.Views.SelectedIndex=oldMode;
+        var plan=svg.Plan(.15f);
+        Check(plan.Lines.Count>=8 && plan.Open>0,"DXF pluma abierta");
+        string inkFile=Path.Combine(qa,"tintas.zip");
+        VectorKaiController.PublishExport(inkFile,".zip",p=>svg.InkExport(p));
+        using(var z=System.IO.Compression.ZipFile.OpenRead(inkFile)){
+            Check(z.Entries.Count==svg.Inks().Count && z.Entries.Count>1,"Color PNG");
+            foreach(var entry in z.Entries)using(var stream=entry.Open())using(var img=Image.FromStream(stream))
+                Check(img.Width==svg.Width && img.Height==svg.Height,"Dimensiones de tinta");
+        }
+        plan.Write(Path.Combine(qa,"arte.dxf"),200,false,false,0);
+        var sample=new CutPlan{Width=100,Height=100};
+        var pts=new[]{new PointF(0,0),new PointF(100,0),new PointF(100,100),new PointF(0,100)};
+        sample.Add(0,pts,true);Array.Reverse(pts);sample.Add(1,pts,true);
+        sample.Add(2,new[]{new PointF(0,0),new PointF(1,1),new PointF(0,.09f)},false);
+        Check(sample.Duplicates==1 && sample.Open==1,"DXF repetición");
+        sample.Write(Path.Combine(qa,"prueba.dxf"),200,true,true,.2);
+        string backup=c.Backup(false);
+        Check(backup!=null && File.Exists(backup) && c.Backup(false)==null && c.Shell.HasPendingEdits(),"Recuperación independiente");
+        using(var project=ProjectFile.Read(backup,qa)){
+            Check(project.Vector.Count==svg.Count,"Restaurar copia VKP");
+        }
+        File.Delete(backup);
+        Directory.Delete(c.RecoveryFolder);
+        Directory.Delete(c.StudioDir);
+        string profile=Path.Combine(qa,"test-perfil.xml");
+        c.SaveProfile(profile);
+        var settings=ProjectFile.Parse(System.Xml.Linq.XElement.Load(profile));
+        Check(settings.Editable==new RoundState(c.Shell).Editable,"Perfil guardado");
+        var work=Directory.CreateDirectory(Path.Combine(qa,Guid.NewGuid().ToString("N"))).FullName;
+        string input=Path.Combine(qa,"Degradados.png");
+        c.BatchOne(input,work,settings);
+        bool blocked=false;
+        try{c.BatchOne(input,work,settings);}catch(IOException){blocked=true;}
+        Check(blocked && File.Exists(Path.Combine(work,"Degradados.svg")),"Lote conserva archivo");
+        using(var tool=new ProductionWindow(c)){
+            tool.StartPosition=FormStartPosition.Manual;tool.Location=new Point(-5000,-5000);tool.ShowInTaskbar=false;
+            tool.Show();
+            for(int i=0;i<5;i++){tool.Page(i);Capture(tool,"produccion"+i);}
+            for(int language=1;language<4;language++){
+                c.Shell.ChangeLanguage(language);
+                for(int tab=0;tab<5;tab++)tool.Page(tab);
+            }
+            c.Shell.ChangeLanguage(0);
+            tool.Close();
+        }
+        Console.WriteLine("Producción OK");
+    }
     static void TestPen(VectorKaiController c,VectorCanvas canvas){
         var s=c.Shell;Large(s);s.RecognizeItem.Checked=false;
         Run(c,"LoadInputImage",Path.GetFullPath(Path.Combine(qa,@"..\..\pruebas\Geometria.png")));
@@ -497,6 +551,7 @@ internal static class UiSmoke
         Run(buttons[0],"OnClick",EventArgs.Empty);
         Check(canvas.PenPending,"Cambiar de herramienta no descarta el trazo");
         Check(s.EditKey(Keys.Enter) && !canvas.PenPending && svg.Layers.Count==8,"Terminar trazo");
+        TestProduction(c,svg);
         var path=svg.FullSvg(round.SvgPath);
         Check(path.Contains("fill=\"none\"") && path.Contains("stroke-width=\"8\""),"Trazo sin relleno y con grosor");
         canvas.Undo(false);
@@ -562,6 +617,20 @@ internal static class UiSmoke
         Check(svg.Layers.Count==9 && svg.FullSvg(reopened.SvgPath).Contains("fill=\"none\"") &&
             PenContour.Read(svg.Geometry(svg.FirstShape(svg.Layers[8])))[0].Knots.Count==5,"Abrir VKP con trazo y figura");
         Console.WriteLine("Pluma OK");
+        int beforeAxis=c.Shell.Versions().Count;
+        using(var snap=new Bitmap(c.OriginalLines)){
+            string traced=c.TraceAxis(snap,170,false);
+            c.UseAxis(traced);
+            Check(c.Shell.Versions().Count==beforeAxis+1 && canvas.Vector.Count>0,"Versión de eje");
+            string savedAxis=Path.Combine(qa,"Centro.vkp");
+            c.SaveProject(savedAxis);c.OpenProject(savedAxis);
+            var axis=Wait(c);
+            Check(canvas.Vector.FullSvg(axis.SvgPath).Contains("fill=\"none\""),"Trazo de eje VKP");
+            var cut=canvas.Vector.Plan(.15f);
+            cut.Write(Path.Combine(qa,"Centro.dxf"),200,false,false,0);
+            Capture(c.Shell,"centro");
+            Console.WriteLine("Línea central OK");
+        }
     }
     static void TestTypesetting(VectorKaiController c,VectorCanvas canvas){
         var s=c.Shell;Large(s);
@@ -791,6 +860,19 @@ internal static class UiSmoke
             Application.SetCompatibleTextRenderingDefault(false);
             Application.SetUnhandledExceptionMode(UnhandledExceptionMode.ThrowException);
             Control.CheckForIllegalCrossThreadCalls=true;
+            string testFile=Path.Combine(qa,Guid.NewGuid().ToString("N")+".svg");
+            try {
+                VectorKaiController.PublishExport(testFile,".svg",p=>File.WriteAllText(p,"original"));
+                try {
+                    VectorKaiController.PublishExport(testFile,".svg",p=>{File.WriteAllText(p,"partial");throw new IOException();});
+                }catch(IOException){}
+                Check(File.ReadAllText(testFile)=="original","exportación interrumpida");
+                try { VectorKaiController.PublishExport(testFile,".png",p=>File.WriteAllText(p,"png")); }
+                catch(InvalidDataException){}
+                Check(File.ReadAllText(testFile)=="original","extensión incorrecta");
+                VectorKaiController.PublishExport(testFile,".svg",p=>File.WriteAllText(p,"final"));
+                Check(File.ReadAllText(testFile)=="final","reemplazo completo");
+            }finally{File.Delete(testFile);}
             string folder=Path.Combine(qa,"memoria-"+Guid.NewGuid().ToString("N"));
             var c=new VectorKaiController(null,folder);
             var s=c.Shell;
